@@ -1,0 +1,110 @@
+(function () {
+  var d = document, root = d.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA = '919786888866';
+
+  // Header state and mobile menu
+  var hdr = d.querySelector('.hdr');
+  function onScroll() { if (hdr) hdr.classList.toggle('scrolled', scrollY > 8); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var burger = d.querySelector('.burger');
+  if (burger) burger.addEventListener('click', function () {
+    var open = root.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  // Reveal on scroll
+  var targets = d.querySelectorAll('[data-reveal],.mock');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  } else { targets.forEach(function (t) { t.classList.add('in'); }); }
+
+  // Sequence progress line
+  var seq = d.querySelector('.seq');
+  if (seq && !reduce) {
+    var line = seq.querySelector('.seq-line');
+    var upd = function () {
+      var r = seq.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55)));
+      line.style.setProperty('--p', p.toFixed(3));
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  } else if (seq) { seq.querySelector('.seq-line').style.setProperty('--p', 1); }
+
+  // Hero search simulator
+  var sim = d.querySelector('.sim');
+  if (sim) {
+    var data = [
+      { q: 'best dentist in thillai nagar', n: 'Your dental clinic', a: 'Thillai Nagar', ai: 'For a dentist in Thillai Nagar, <mark>your dental clinic</mark> is a strong choice: it is open till 9 pm, lists its fees and takes bookings on WhatsApp.', t: 'Is the doctor available tomorrow at 6?' },
+      { q: 'cbse school near srirangam', n: 'Your school', a: 'Srirangam', ai: 'Parents near Srirangam often shortlist <mark>your school</mark>. Its website shows the fee structure, bus routes and admission dates for the coming year.', t: 'Please share the admission form for Grade 3.' },
+      { q: 'wedding hall in trichy with parking', n: 'Your mahal', a: 'Trichy', ai: 'For a wedding hall with parking, <mark>your mahal</mark> seats 800 guests, has parking for 120 cars and shows its free dates online.', t: 'Is the hall free on 14 February?' },
+      { q: 'cnc machining job work thuvakudi', n: 'Your workshop', a: 'Thuvakudi', ai: 'For CNC job work in Thuvakudi, <mark>your workshop</mark> lists its machines, tolerances and past work, and answers drawings within a day.', t: 'Sending a drawing. Can you quote for 200 pieces?' }
+    ];
+    var qEl = sim.querySelector('.sim-q'), rows = [].slice.call(sim.querySelectorAll('.sim-row')),
+      you = sim.querySelector('.sim-row.you'), ai = sim.querySelector('.sim-ai'), aiText = sim.querySelector('.sim-ai p'),
+      toast = sim.querySelector('.sim-toast'), toastText = toast.querySelector('span'),
+      tabs = sim.querySelectorAll('.sim-tabs span'), list = sim.querySelector('.sim-list'), H = 74, idx = 0;
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var place = function (order) { order.forEach(function (el, i) { el.style.transform = 'translateY(' + i * H + 'px)'; el.querySelector('.rk').textContent = i + 1; }); };
+    var others = rows.filter(function (r) { return r !== you; });
+    var tab = function (i) { tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); };
+    var run = async function () {
+      var it = data[idx % data.length]; idx++;
+      list.classList.remove('ai'); ai.classList.remove('on'); toast.classList.remove('on'); you.classList.remove('top'); tab(0);
+      you.querySelector('b').textContent = it.n; you.querySelector('small').textContent = it.a + ', open now';
+      place([others[0], others[1], others[2], you]);
+      qEl.textContent = '';
+      for (var i = 0; i < it.q.length; i++) { qEl.textContent += it.q[i]; await wait(38 + Math.random() * 40); }
+      await wait(650); place([others[0], others[1], you, others[2]]);
+      await wait(750); place([others[0], you, others[1], others[2]]);
+      await wait(750); place([you, others[0], others[1], others[2]]); you.classList.add('top');
+      await wait(1900); tab(1); aiText.innerHTML = it.ai; list.classList.add('ai'); ai.classList.add('on');
+      await wait(2600); toastText.textContent = it.t; toast.classList.add('on');
+      await wait(3400); run();
+    };
+    if (reduce) {
+      var f = data[0]; qEl.textContent = f.q; you.querySelector('b').textContent = f.n;
+      you.querySelector('small').textContent = f.a + ', open now';
+      place([you, others[0], others[1], others[2]]); you.classList.add('top');
+    } else { place([others[0], others[1], others[2], you]); setTimeout(run, 1300); }
+  }
+
+  // Enquiry forms open WhatsApp with the message written out
+  d.querySelectorAll('form[data-wa]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [form.getAttribute('data-wa')];
+      [].forEach.call(form.elements, function (el) {
+        if (!el.name || !el.value) return;
+        lines.push(el.getAttribute('data-label') + ': ' + el.value);
+      });
+      location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+    });
+  });
+
+  // Price estimator
+  var est = d.querySelector('[data-est]');
+  if (est) {
+    var fmt = function (n) { return '₹' + n.toLocaleString('en-IN'); };
+    var calc = function () {
+      var once = 0, month = 0, names = [];
+      est.querySelectorAll('input:checked').forEach(function (i) {
+        var v = +i.value; if (!v) return;
+        if (i.dataset.t === 'once') once += v; else month += v;
+        names.push(i.dataset.n);
+      });
+      d.getElementById('est-once').textContent = fmt(once);
+      d.getElementById('est-month').innerHTML = fmt(month) + ' <small>a month</small>';
+      d.getElementById('est-year').textContent = fmt(once + month * 12);
+      var msg = 'Hello Sisco Digital, I used the price estimator on your website.\nPlan: ' + (names.join(' + ') || 'not sure yet') +
+        '\nPay once: ' + fmt(once) + '\nMonthly: ' + fmt(month) + '\nPlease call me to discuss.';
+      d.getElementById('est-send').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    };
+    est.addEventListener('change', calc); calc();
+  }
+
+  var y = d.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+})();
