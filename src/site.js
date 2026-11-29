@@ -106,5 +106,30 @@
     est.addEventListener('change', calc); calc();
   }
 
+
+  // Booking form: earliest day is tomorrow, Sundays are closed
+  var bk = d.querySelector('form[data-book] input[type=date]');
+  if (bk) { var t = new Date(Date.now() + 864e5); bk.min = t.toISOString().slice(0, 10);
+    bk.addEventListener('change', function () { if (new Date(bk.value).getDay() === 0) { bk.setCustomValidity('We are closed on Sundays. Please choose another day.'); bk.reportValidity(); } else bk.setCustomValidity(''); }); }
+
+  // Measurement: events are pushed to dataLayer. Google Analytics loads only if an ID is set in build.py AND the visitor agrees.
+  window.dataLayer = window.dataLayer || [];
+  function track(name, p) { window.dataLayer.push(Object.assign({ event: name }, p || {})); if (window.gtag) window.gtag('event', name, p || {}); }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return; var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') > -1) track('whatsapp_click', { page: location.pathname });
+    else if (h.indexOf('tel:') === 0) track('call_click', { page: location.pathname });
+    else if (/\.pdf$/.test(h)) track('brochure_download', { page: location.pathname });
+  });
+  d.querySelectorAll('form[data-wa]').forEach(function (f) { f.addEventListener('submit', function () { track('enquiry_submit', { page: location.pathname }); }); });
+  var gaMeta = d.querySelector('meta[name=ga]'), GA = gaMeta && gaMeta.content;
+  function loadGA() { var s = d.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; d.head.appendChild(s);
+    window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', GA, { anonymize_ip: true }); }
+  if (GA) { var c = null; try { c = localStorage.getItem('sd-consent'); } catch (e) {}
+    if (c === 'yes') loadGA();
+    else if (c !== 'no') { var b = d.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Analytics consent');
+      b.innerHTML = '<span>May we count visits to improve this website? No advertising cookies. <a href="/privacy-policy/" style="color:#fff">Privacy</a></span><button class="y" type="button">Yes</button><button type="button">No</button>';
+      d.body.appendChild(b); b.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON') return; var yes = e.target.className === 'y'; try { localStorage.setItem('sd-consent', yes ? 'yes' : 'no'); } catch (x) {} b.remove(); if (yes) loadGA(); }); } }
+
   var y = d.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 })();

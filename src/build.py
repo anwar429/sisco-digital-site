@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Builds siscodigital.com into ../ (repo root). Run: python3 src/build.py"""
-import json, os, re, shutil, html
+import json, os, re, shutil, html, sys
 from urllib.parse import quote
 from content import SERVICES, INDUSTRIES, LOCATIONS, GUIDES, HOME_FAQ, FAQ_MORE
+from extra import EXTRA_SERVICES, EXTRA_INDUSTRIES
+INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
+GA_ID = ""  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
-TODAY = "2026-11-29"
-SV = {s["key"]: s for s in SERVICES}
+TODAY = "2026-11-30"
+SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
 
 I = {
@@ -65,7 +68,7 @@ def header(path):
 <div class="hdr-cta"><a class="btn btn-pri btn-sm" href="{wa()}">{I["wa"]}WhatsApp us</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </div></header>
-<div class="sheet"><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/free-website-audit/">Free website audit</a>
+<div class="sheet"><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/free-website-audit/">Free website audit</a><a href="/book-a-call/">Book a call</a><a href="/our-work/">Our work</a>
 <h4>Services</h4>{sheet_s}</div>'''
 
 def footer():
@@ -79,7 +82,7 @@ def footer():
 <div><h4>Services</h4><ul>{sv}</ul></div>
 <div><h4>Industries</h4><ul>{ind}</ul></div>
 <div><h4>Areas</h4><ul>{loc}<li><a href="/locations/">All areas</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/process/">How we work</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">Questions</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/results/">How we measure results</a></li><li><a href="/process/">How we work</a></li><li><a href="/compare/">Compare plans</a></li><li><a href="/book-a-call/">Book a call</a></li><li><a href="/careers/">Careers</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">Questions</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 <div class="ftr-btm"><span>&copy; <span id="yr">2026</span> Sisco Digital, Trichy. From the team behind Sisco Jobs.</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></span></div>
 </div></footer>
@@ -105,6 +108,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_type="website", n
     graph += schema or []
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"
+    ga = f'\n<meta name="ga" content="{GA_ID}">' if GA_ID else ""
     doc = f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -120,7 +124,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_type="website", n
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0C3B2E">
+<meta name="theme-color" content="#0C3B2E">{ga}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
@@ -276,10 +280,11 @@ def home():
 def services():
     body = phero([("Services", None)], "Ten services. One team that owns the result.", "Take one or take several. Every service has a published price, and they are built to work together: the website feeds the SEO, the SEO feeds the assistant, and the report shows what it all produced.") + \
         f'<section class="sec" style="padding-top:0"><div class="wrap">{rows([s["key"] for s in SERVICES])}</div></section>' + \
+        f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="head" data-reveal><h2>More that we do.</h2><p>For businesses that are ready for the next step.</p></div>{rows([s["key"] for s in EXTRA_SERVICES])}<p style="margin-top:28px" data-reveal><a class="tlink" href="/compare/">Compare plans side by side</a></p></div></section>' + \
         f'<section class="sec mist"><div class="wrap"><div class="head" data-reveal><h2>Not sure where to start?</h2><p>Most businesses we meet need the same first three things, in this order.</p></div>{points([("A website that loads fast and makes calling easy","Without it, every other rupee you spend on marketing leaks away."),("A complete Google Business Profile","It is free visibility on Google Maps and the fastest win for a local business."),("Steady monthly SEO","So that enquiries arrive every week without paying for each click.")])}</div></section>' + cta()
     page("/services/", "Digital Marketing Services in Trichy | Sisco Digital", "Website design, SEO, Google Maps, AI search, ads, social media, AI chatbots, online stores, branding and website care in Trichy. Every service has a published price.", body, crumbs=[("Services", None)],
-         schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": f'{SITE}/services/{s["slug"]}/'} for i, s in enumerate(SERVICES)]}], prio="0.9")
-    for s in SERVICES:
+         schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": f'{SITE}/services/{s["slug"]}/'} for i, s in enumerate(SERVICES + EXTRA_SERVICES)]}], prio="0.9")
+    for s in SERVICES + EXTRA_SERVICES:
         path = f'/services/{s["slug"]}/'
         cr = [("Services", "/services/"), (s["name"], None)]
         pr = [(n, d, p, per, i == 0) for i, (n, d, p, per) in enumerate(s["prices"])]
@@ -289,7 +294,7 @@ def services():
 <section class="sec"><div class="wrap"><div class="head" data-reveal><h2>What it costs.</h2><p>Fixed prices. The number here is the number on your invoice.</p></div>{chart([(s["name"], "", pr)])}<p style="margin-top:24px" data-reveal><a class="tlink" href="/pricing/">Compare with all plans</a></p></div></section>
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions about {s["name"][0].lower() + s["name"][1:] if s["key"] not in ("seo","ai") else s["name"]}.</h2></div>{faq_html(s["faqs"])}</div></section>
 <section class="sec"><div class="wrap"><div class="head" data-reveal><h2>Works well with.</h2></div><div class="grid3">{rel}</div></div></section>{cta()}'''
-        low = float(re.sub(r"[^\d]", "", s["prices"][0][2]))
+        low = float(re.sub(r"[^\d]", "", s["prices"][0][2]) or 0)
         sch = [{"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": SITE + "/#org"}, "areaServed": ORG["areaServed"], "url": SITE + path,
                 "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": low, "offerCount": len(s["prices"])}}, faq_schema(s["faqs"])]
         page(path, s["title"], s["desc"], body, crumbs=cr, schema=sch, prio="0.9")
@@ -465,10 +470,13 @@ def statics():
     ll += "## Services\n\n" + "".join(f"- [{s['name']}]({SITE}/services/{s['slug']}/): {s['short']}\n" for s in SERVICES)
     ll += "\n## Industries\n\n" + "".join(f"- [{s['name']}]({SITE}/industries/{s['slug']}/)\n" for s in INDUSTRIES)
     ll += "\n## Guides\n\n" + "".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES)
+    ll += "\n## More services\n\n" + "".join(f"- [{s['name']}]({SITE}/services/{s['slug']}/): {s['short']}\n" for s in EXTRA_SERVICES)
     ll += f"\n## Company\n\n- [Pricing]({SITE}/pricing/)\n- [About]({SITE}/about/)\n- [How we work]({SITE}/process/)\n- [Questions]({SITE}/faq/)\n- [Contact]({SITE}/contact/)\n"
     open(os.path.join(OUT, "llms.txt"), "w").write(ll)
     open(os.path.join(OUT, "_headers"), "w").write("/assets/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
 
 if __name__ == "__main__":
-    home(); services(); pricing(); industries(); locations(); company(); guides(); statics()
+    home(); services(); pricing(); industries(); locations(); company(); guides()
+    import more; more.build(sys.modules[__name__])
+    statics()
     print(len(PAGES), "indexable pages")
