@@ -2,3 +2,7 @@ src/
 README.md
 .git/
 wrangler.jsonc
+worker.js
+docs/
+.wrangler/
+node_modules/
