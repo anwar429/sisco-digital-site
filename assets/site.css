@@ -664,3 +664,4 @@ a.tile:hover{transform:translateY(-5px);border-color:var(--forest);box-shadow:0 
 .split>*,.form,.form>*{min-width:0}
 @media (max-width:420px){.form .btn,.plan .btn{white-space:normal;text-align:left}}
 .plan .amt{color:var(--ink);font-size:clamp(1.9rem,3.2vw,2.6rem)}.plan.pick .amt{color:#fff}
+.alt-form{margin-top:16px;font-size:.95rem;color:var(--mute)}.alt-form a{color:var(--leaf-d);font-weight:600}
