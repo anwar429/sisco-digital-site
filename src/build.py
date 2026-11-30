@@ -47,7 +47,11 @@ ORG = {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "Sisco Dig
  "address": {"@type": "PostalAddress", "streetAddress": "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross", "addressLocality": "Tiruchirappalli", "addressRegion": "Tamil Nadu", "postalCode": "620018", "addressCountry": "IN"},
  "areaServed": [{"@type": "City", "name": n} for n in ["Tiruchirappalli", "Madurai", "Thanjavur", "Karur", "Pudukkottai", "Dindigul"]],
  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "18:30"}],
- "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "availableLanguage": ["English", "Tamil"]}}
+ "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "availableLanguage": ["English", "Tamil"]},
+ "foundingDate": "2026",
+ "founder": {"@type": "Person", "name": "Anwar Sadat", "sameAs": "https://www.linkedin.com/in/anwarsadat"},
+ "parentOrganization": {"@type": "Organization", "name": "Sisco Jobs", "url": "https://www.siscojobs.com/"},
+ "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile", "AI search optimisation", "Google Ads", "WhatsApp automation"]}
 
 def faq_schema(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items]}
@@ -55,7 +59,7 @@ def faq_schema(items):
 def header(path):
     def cur(p): return ' aria-current="page"' if path.startswith(p) else ""
     dd = "".join(f'<a href="/services/{s["slug"]}/"><b>{s["name"]}</b><span>{s["short"]}</span></a>' for s in SERVICES)
-    sheet_s = "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)
+    sheet_s = "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES + EXTRA_SERVICES)
     return f'''<a class="skip" href="#main">Skip to content</a><div class="sprog" aria-hidden="true"></div>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="/" aria-label="Sisco Digital home">{LOGO}<span>Sisco Digital</span></a>
@@ -74,7 +78,7 @@ def header(path):
 <p class="sheet-h">Services</p>{sheet_s}</div>'''
 
 def footer():
-    sv = "".join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES)
+    sv = "".join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES + EXTRA_SERVICES)
     ind = "".join(f'<li><a href="/industries/{s["slug"]}/">{s["name"]}</a></li>' for s in INDUSTRIES)
     loc = "".join(f'<li><a href="/locations/{s["slug"]}/">{s["city"]}</a></li>' for s in LOCATIONS)
     return f'''<footer class="ftr"><div class="wrap">
@@ -84,7 +88,7 @@ def footer():
 <div><p class="fh">Services</p><ul>{sv}</ul></div>
 <div><p class="fh">Industries</p><ul>{ind}</ul></div>
 <div><p class="fh">Areas</p><ul>{loc}<li><a href="/locations/">All areas</a></li></ul></div>
-<div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/design-gallery/">Design gallery</a></li><li><a href="/estimate/">Website estimate</a></li><li><a href="/results/">How we measure results</a></li><li><a href="/process/">How we work</a></li><li><a href="/compare/">Compare plans</a></li><li><a href="/book-a-call/">Book a call</a></li><li><a href="/careers/">Careers</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">Questions</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/design-gallery/">Design gallery</a></li><li><a href="/estimate/">Website estimate</a></li><li><a href="/results/">How we measure results</a></li><li><a href="/process/">How we work</a></li><li><a href="/compare/">Compare plans</a></li><li><a href="/book-a-call/">Book a call</a></li><li><a href="/start-a-project/">Start a project</a></li><li><a href="/brochure/">Brochure</a></li><li><a href="/careers/">Careers</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">Questions</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 </div>
 <div class="ftr-btm"><span>&copy; <span id="yr">2026</span> Sisco Digital, Trichy. From the team behind Sisco Jobs.</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></span></div>
 </div></footer>
@@ -128,6 +132,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_type="website", n
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C3B2E">{ga}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
@@ -273,7 +278,7 @@ def services():
         f'<section class="sec" style="padding-top:0"><div class="wrap">{rows([s["key"] for s in SERVICES])}</div></section>' + \
         f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="head" data-reveal><h2>More that we do.</h2><p>For businesses that are ready for the next step.</p></div>{rows([s["key"] for s in EXTRA_SERVICES])}<p style="margin-top:28px" data-reveal><a class="tlink" href="/compare/">Compare plans side by side</a></p></div></section>' + \
         f'<section class="sec mist"><div class="wrap"><div class="head" data-reveal><h2>Not sure where to start?</h2><p>Most businesses we meet need the same first three things, in this order.</p></div>{points([("A website that loads fast and makes calling easy","Without it, every other rupee you spend on marketing leaks away."),("A complete Google Business Profile","It is free visibility on Google Maps and the fastest win for a local business."),("Steady monthly SEO","So that enquiries arrive every week without paying for each click.")])}</div></section>' + cta()
-    page("/services/", "Digital Marketing Services in Trichy | Sisco Digital", "Website design, SEO, Google Maps, AI search, ads, social media, AI chatbots, online stores, branding and website care in Trichy. Every service has a published price.", body, crumbs=[("Services", None)],
+    page("/services/", "Digital Marketing Services in Trichy | Sisco Digital", "Website design, SEO, Google Maps, AI search, ads, social media, AI chatbots, online stores, branding and website care in Trichy. Every price is published.", body, crumbs=[("Services", None)],
          schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": f'{SITE}/services/{s["slug"]}/'} for i, s in enumerate(SERVICES + EXTRA_SERVICES)]}], prio="0.9")
     for s in SERVICES + EXTRA_SERVICES:
         path = f'/services/{s["slug"]}/'
@@ -384,7 +389,7 @@ def company():
     body = phero([("Free website audit", None)], "Find out why your website is not bringing calls.", "Send us your website address. Within two working days we reply with a one-page review in plain words: what is working, what is not, and the three fixes that would matter most. No charge and no obligation.", btns='<a class="btn btn-pri" href="#check">Check my website now</a><a class="btn btn-line" href="#audit">Ask for a human review</a>') + \
         f'<section class="sec" id="check" style="padding-top:0"><div class="wrap"><div class="lcheck" data-audit><form class="lc-form"><label for="lc-url">Your website address</label><div class="lc-row"><input id="lc-url" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required><button class="btn btn-tur" type="submit">Check now{I["arrow"]}</button></div><p class="lc-note">Runs a live phone test with Google PageSpeed Insights. It takes up to a minute. We do not store the address.</p></form><div class="lc-out" aria-live="polite" hidden><p class="lc-msg"></p><div class="lc-scores"></div><dl class="lc-facts"></dl><p class="lc-read"></p><a class="btn btn-pri lc-wa" href="#">{I["wa"]}Send these results for a human review</a></div></div></div></section>' + \
         f'<section class="sec mist" id="audit"><div class="wrap split"><div class="sticky" data-reveal><h2>What we check.</h2><div style="margin-top:28px">{points([("Speed on a phone","How long a visitor waits on a mobile connection."),("What Google sees","Titles, descriptions, structure and errors."),("Your Google Maps listing","Category, completeness, reviews and activity."),("How easy it is to contact you","Whether a visitor can call or message in one tap."),("Whether AI assistants can read it","If ChatGPT and Gemini can understand what you offer.")])}</div></div><div data-reveal style="--i:1">{form}</div></div></section>'
-    page("/free-website-audit/", "Free Website Audit for Trichy Businesses | Sisco Digital", "Get a free one-page review of your website and Google listing from Sisco Digital, Trichy: speed, SEO, Maps and AI readiness, with the three fixes that matter most.", body, crumbs=[("Free website audit", None)], prio="0.8")
+    page("/free-website-audit/", "Free Website Audit for Trichy Businesses | Sisco Digital", "Get a free one-page review of your website and Google listing from Sisco Digital, Trichy: speed, SEO, Maps and AI readiness, with the three fixes that matter.", body, crumbs=[("Free website audit", None)], prio="0.8")
 
     form = f'''<form class="form" data-wa="Hello Sisco Digital, I have an enquiry from your website."><div class="two"><label>Your name<input name="name" data-label="Name" autocomplete="name" required></label><label>Business name<input name="biz" data-label="Business"></label></div>
 <label>What do you need?<select name="need" data-label="Need"><option>A new website</option><option>SEO and Google Maps</option><option>Ads</option><option>Social media</option><option>AI chat assistant</option><option>Online store</option><option>Not sure, please advise</option></select></label>
