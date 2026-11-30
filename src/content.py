@@ -65,7 +65,7 @@ SERVICES = [
         ("I work from home or visit customers. Can I still be on Maps?","Yes. Google allows service-area businesses that hide their address and show the areas they cover.")],
   rel=["seo","web","social"]),
 
- dict(key="ai", slug="ai-search-optimization", name="AI search visibility", frm="in the Growth plan", mock="ai",
+ dict(key="ai", slug="ai-search-optimization", name="AI search visibility", frm="Included in Growth SEO", mock="ai",
   short="Get named when people ask ChatGPT, Gemini or Perplexity.",
   title="AI Search Optimisation (GEO and AEO) in Trichy | Sisco Digital",
   desc="Make your business the one ChatGPT, Gemini, Perplexity and Google AI Overviews recommend. AI search optimisation for Tamil Nadu businesses, part of our Growth plan.",

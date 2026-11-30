@@ -7,14 +7,14 @@ from extra import EXTRA_SERVICES, EXTRA_INDUSTRIES
 INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
 GA_ID = "G-831FBM27GG"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
-import experience
+import experience, home as homepage
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
 TODAY = "2026-11-30"
-ASSET_V = "20261201"
+ASSET_V = "20261202"
 SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
 
@@ -67,7 +67,7 @@ def header(path):
 <li><a href="/about/"{cur("/about/")}>About</a></li>
 <li><a href="/contact/"{cur("/contact/")}>Contact</a></li>
 </ul></nav>
-<div class="hdr-cta"><a class="hdr-est" href="/estimate/">Get an estimate</a><a class="btn btn-pri btn-sm" href="{wa()}">{I["wa"]}WhatsApp us</a>
+<div class="hdr-cta"><a class="hdr-est" href="/estimate/">Get an estimate</a><a class="btn btn-pri btn-sm" href="{wa()}">{I["wa"]}Message us on WhatsApp</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </div></header>
 <div class="sheet"><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/estimate/">Website estimate</a><a href="/design-gallery/">Design gallery</a><a href="/free-website-audit/">Free website audit</a><a href="/book-a-call/">Book a call</a><a href="/our-work/">Our work</a>
@@ -88,7 +88,7 @@ def footer():
 </div>
 <div class="ftr-btm"><span>&copy; <span id="yr">2026</span> Sisco Digital, Trichy. From the team behind Sisco Jobs.</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></span></div>
 </div></footer>
-<div class="mbar"><a href="tel:{PHONE}">{I["phone"]}Call</a><a href="/pricing/">Prices</a><a class="wa" href="{wa()}">{I["wa"]}WhatsApp</a></div>'''
+<div class="mbar"><a href="tel:{PHONE}">{I["phone"]}Call</a><a class="wa" href="{wa()}">{I["wa"]}Message us on WhatsApp</a></div>'''
 
 def cta(h="Tell us what you sell. We will show you how people can find it.", p="Message us on WhatsApp or walk into our office at NBA Tower, Thillai Nagar. The first conversation is free, and you leave with a plan and a fixed price."):
     return f'''<section class="slab on-dark cta"><div class="wrap cta-grid"><div data-reveal><h2>{h}</h2><p>{p}</p></div>
@@ -211,30 +211,21 @@ def phero(crumbs, h1, lede, right="", tag="", btns=None):
 
 # ---------- HOME ----------
 def home():
-    ticker_q = ["dentist near me", "best cbse school in trichy", "wedding hall in srirangam", "saree shop nsb road", "cnc job work thuvakudi", "dtcp plots near airport", "biryani near chatram", "physiotherapy thillai nagar", "home textile exporters karur", "hotels near meenakshi temple", "neet coaching trichy", "interior designers in kk nagar"]
-    tk = "".join(f'<span>{I["search"]}{q}</span>' for q in ticker_q)
-    sim = f'''<div class="sim" aria-hidden="true"><div class="sim-bar">{I["search"]}<span class="sim-q"></span></div>
-<div class="sim-tabs"><span class="on">Google</span><span>AI answer</span></div>
-<div class="sim-body"><div class="sim-list">
-{"".join('<div class="sim-row"><span class="rk"></span><span class="col"><span class="sk" style="width:%d%%"></span><span class="sk" style="width:%d%%"></span></span></div>' % w for w in [(62,38),(74,46),(55,30)])}
-<div class="sim-row you"><span class="rk"></span><span><b>Your business</b><small>Trichy, open now</small></span></div>
-</div><div class="sim-ai"><h5><i></i>AI answer</h5><p></p></div></div>
-<div class="sim-toast">{I["wa"]}<div><b>New enquiry</b><span></span></div></div></div>'''
     body = f'''<section class="slab on-dark hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero-grid">
 <div><p class="eyebrow hero-fade"><i></i>Web design, SEO and AI search in Trichy</p><h1><span class="ln" style="--i:0"><span>Be the business</span></span><span class="ln" style="--i:1"><span>Trichy finds first.</span></span></h1>
 <p class="lede hero-fade">Sisco Digital is a web design, SEO and AI search company in Trichy. We build websites and run search marketing for clinics, schools, shops and manufacturers across central Tamil Nadu, at fixed prices you can read before you call.</p>
 <div class="btns hero-fade"><a class="btn btn-tur" href="{wa()}">{I["wa"]}Message us on WhatsApp</a><a class="btn btn-line" href="/estimate/">Estimate my website</a></div>
 <ul class="facts hero-fade"><li>{I["check"]}<span>Websites from <b>₹14,999</b></span></li><li>{I["check"]}<span>SEO from <b>₹7,999</b> a month</span></li><li>{I["check"]}<span><b>No lock-in</b> contracts</span></li></ul></div>
-{experience.hero_stage(sys.modules[__name__], sim)}</div></section>
-<div class="ticker" aria-hidden="true"><div class="ticker-track">{tk}{tk}</div></div>
+{homepage.search_preview(sys.modules[__name__])}</div></section>
+{homepage.proof()}
 
-<section class="sec" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
+<section class="sec" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap">
 <div class="head" data-reveal><h2>Everything between a search and a sale.</h2><p>Most businesses buy a website from one vendor, SEO from another and ads from a third, and nobody owns the result. We do all of it, so the parts work together and one person answers for the outcome.</p></div>
 {experience.bento(sys.modules[__name__])}
 </div></section>
 
 <section class="slab on-dark sec"><div class="wrap">
-<div class="head" data-reveal><h2>How a stranger becomes your customer.</h2><p style="color:#C9DAD1">Four steps, usually within ten minutes. We work on every one of them.</p></div>
+<div class="head" data-reveal><h2>How a stranger becomes your customer.</h2><p style="color:#C9DAD1">Four steps, from first search to phone call. We work on every one of them.</p></div>
 <ol class="seq"><div class="seq-line" aria-hidden="true"><i></i></div>
 <li data-reveal style="--i:0"><h3>They search</h3><p>On Google, Maps or ChatGPT, in their own words: an ENT doctor near me, a uniform shop in Trichy.</p></li>
 <li data-reveal style="--i:1"><h3>They find you</h3><p>Your listing sits near the top with the right hours, photos, reviews and a clear reason to choose you.</p></li>
@@ -242,20 +233,15 @@ def home():
 <li data-reveal style="--i:3"><h3>They call</h3><p>One tap to call or WhatsApp. Every enquiry is counted, so you know what your money brought in.</p></li>
 </ol></div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="pricing"><div class="wrap">
 <div class="head" data-reveal><h2>Prices in one chart, in plain words.</h2><p>Start with a website. Add monthly work only if you want more customers from it. Most new businesses begin with the two plans marked below.</p></div>
-{chart(CHART[:2])}
-<p style="margin-top:26px" data-reveal><a class="tlink" href="/pricing/">Build your own plan with the price estimator</a></p>
+{homepage.pricing_tabs(sys.modules[__name__], chart(CHART[:2]))}
+<p style="margin-top:26px" data-reveal><a class="tlink" href="/pricing/">See every plan and add-on on the pricing page</a></p>
 </div></section>
 
-<section class="sec mist"><div class="wrap split">
-<div class="sticky" data-reveal><h2>A local team that puts its prices in writing.</h2><p class="lede" style="margin-top:20px">Sisco Digital comes from the team behind Sisco Jobs, which has served Trichy employers and families from the same Thillai Nagar office for over 15 years.</p><p style="margin-top:24px"><a class="tlink" href="/about/">Read our story</a></p></div>
-{points([("Over 15 years in Trichy","We are not going anywhere. Our office is at NBA Tower, Thillai Nagar, and you are welcome to walk in."),
-("Fixed prices, published","Every plan and its price is on this website. The number in the chart is the number on your invoice."),
-("No lock-in","Monthly plans run month to month. Stop whenever you like and keep everything we built."),
-("You own everything","Your domain, website, Google listing and ad accounts are registered in your name, not ours."),
-("One person to call","You deal with one person who knows your business, not a ticket queue."),
-("Reports you can read","Once a month: where you rank, how many visited, how many called or messaged, and what we do next.")])}
+<section class="sec mist"><div class="wrap">
+<div class="head" data-reveal><h2>A local team that puts its prices in writing.</h2><p>Sisco Digital comes from the team behind Sisco Jobs, which has served Trichy employers and families from the same Thillai Nagar office for over 15 years.</p></div>
+{homepage.why_grid()}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -270,7 +256,9 @@ def home():
 <div data-reveal style="--i:1"><p class="lede">One office, one price list, and a team close enough to visit.</p><div class="chips" style="margin-top:22px">{"".join(f'<a href="/locations/{l["slug"]}/">{l["city"]}</a>' for l in LOCATIONS)}<span>Pudukkottai</span><span>Dindigul</span><span>Kumbakonam</span></div></div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
+{homepage.audit_banner()}
+
+<section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap split">
 <div class="sticky" data-reveal><h2>Questions owners ask us first.</h2><p style="margin-top:20px"><a class="tlink" href="/faq/">All questions and answers</a></p></div>
 {faq_html(HOME_FAQ)}
 </div></section>
@@ -468,7 +456,7 @@ def guides():
 # ---------- STATIC FILES ----------
 def statics():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    for f, x in (("site.css", "experience.css"), ("site.js", "experience.js")): open(os.path.join(OUT, "assets", f), "w", encoding="utf-8").write(open(os.path.join(SRC, f), encoding="utf-8").read() + open(os.path.join(SRC, x), encoding="utf-8").read())
+    for f, xs in (("site.css", ("experience.css", "home.css")), ("site.js", ("experience.js", "home.js"))): open(os.path.join(OUT, "assets", f), "w", encoding="utf-8").write("".join(open(os.path.join(SRC, n), encoding="utf-8").read() + "\n" for n in (f,) + xs))
     open(os.path.join(OUT, "favicon.svg"), "w").write(LOGO.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for p, d, pr in PAGES) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
