@@ -95,7 +95,7 @@
       });
       set(onceEl, (from ? 'from ' : '') + fmt(once));
       set(monthEl, fmt(month));
-      var msg = 'Hello Sisco Digital, here is the quote I built on your website.' +
+      var msg = (quote.getAttribute('data-intro') || 'Hello Sisco Digital, here is the quote I built on your website.') +
         '\nWebsite: ' + (site.join(', ') || 'none, I already have one') +
         '\nMonthly marketing: ' + (plans.join(' + ') || 'none for now') +
         '\nPay once: ' + (from ? 'from ' : '') + fmt(once) +

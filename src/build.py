@@ -310,7 +310,9 @@ def services():
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>How the work runs.</h2><p class="lede" style="margin-top:20px">The same four steps for every client, so you always know what happens next.</p></div>{steps}</div></section>
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions about {s["name"][0].lower() + s["name"][1:] if s["key"] not in ("seo","ai") else s["name"]}.</h2></div>{faq_html(allfaq)}</div></section>
 <section class="sec mist"><div class="wrap"><div class="head" data-reveal><h2>Works well with.</h2></div><div class="grid3">{rel}</div></div></section>
-<section class="sec-tight"><div class="wrap"><h2 style="font-size:1.35rem;margin-bottom:18px">Who we do this for, and where.</h2><div class="chips">{links}</div>{gl}</div></section>{cta()}'''
+<section class="sec-tight"><div class="wrap"><h2 style="font-size:1.35rem;margin-bottom:18px">Who we do this for, and where.</h2><div class="chips">{links}</div>{gl}</div></section>
+{homepage.quote_section(sys.modules[__name__], f"Hello Sisco Digital, I was reading about {s['name']} on your website. Here is the quote I built.")}
+{homepage.audit_banner(s["name"])}{cta()}'''
         low = float(re.sub(r"[^\d]", "", s["prices"][0][2]) or 0)
         sch = [{"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": SITE + "/#org"}, "areaServed": ORG["areaServed"], "url": SITE + path,
                 "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": low, "offerCount": len(s["prices"])}}, faq_schema(allfaq)]
@@ -356,6 +358,8 @@ def industries():
         body = phero(cr, x["h1"], x["lede"], sr, kw=x["title"].split(" | ")[0]) + f'''
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What works for {x["name"].lower()}.</h2><p class="lede" style="margin-top:20px">{x["body"]}</p></div>{points(x["needs"])}</div></section>
 <section class="sec"><div class="wrap split even"><div data-reveal><h2>Where to start.</h2></div><div data-reveal style="--i:1"><p class="lede">For most {x["name"].lower()}, we suggest: <strong style="color:var(--ink)">{x["start"]}</strong>.</p><p style="margin-top:18px">Every plan and price is in one chart, and you can stop monthly work at any time.</p><div class="btns" style="margin-top:26px"><a class="btn btn-pri" href="/pricing/">See all prices</a><a class="btn btn-line" href="/free-website-audit/">Get a free website audit</a></div></div></div></section>
+{homepage.quote_section(sys.modules[__name__], f"Hello Sisco Digital, I run a business in {x['name'].lower()}. Here is the quote I built on your website.")}
+{homepage.audit_banner(x["name"])}
 <section class="sec-tight mist"><div class="wrap"><h3 style="margin-bottom:18px">Other industries we work with</h3><div class="chips">{others}</div></div></section>{cta()}'''
         page(path, x["title"], x["desc"], body, crumbs=cr, prio="0.8",
              schema=[{"@type": "Service", "name": x["title"].split(" | ")[0], "serviceType": "Web design and digital marketing", "description": x["desc"], "provider": {"@id": SITE + "/#org"}, "audience": {"@type": "BusinessAudience", "name": x["name"]}, "areaServed": ORG["areaServed"], "url": SITE + path}])
@@ -384,6 +388,8 @@ def locations():
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>{th}</h2><p class="lede" style="margin-top:20px">The plan changes with the trade. These are the ones we see most in {l["city"]}.</p></div>{points(x["trades"])}</div></section>
 <section class="sec mist"><div class="wrap"><div class="head" data-reveal><h2>What we do for {l["city"]} businesses.</h2><p>Every service has a fixed, published price, the same in {l["city"]} as anywhere else.</p></div>{rows(["web","seo","local","ads","bot"])}<p style="margin-top:26px" data-reveal><a class="tlink" href="/pricing/">See every price in one chart</a></p></div></section>
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions from {l["city"]}.</h2></div>{faq_html(l["faqs"])}</div></section>
+{homepage.quote_section(sys.modules[__name__], f"Hello Sisco Digital, my business is in {l['city']}. Here is the quote I built on your website.", lede=f"The same published prices in {l['city']} as in Trichy. Choose a website and, if you want more customers from it, a monthly plan.")}
+{homepage.audit_banner(l["city"])}
 <section class="sec-tight mist"><div class="wrap"><h2 style="font-size:1.35rem;margin-bottom:18px">Industries and nearby areas.</h2><div class="chips">{inds}{near}<a href="/locations/">All areas</a></div></div></section>{cta()}'''
         sch = [{"@type": "Service", "name": l["title"].split(" | ")[0], "serviceType": "Web design, SEO and digital marketing", "description": l["desc"], "provider": {"@id": SITE + "/#org"}, "url": SITE + path,
                 "areaServed": {"@type": "City", "name": "Tiruchirappalli" if l["slug"] == "trichy" else l["city"], "containedInPlace": {"@type": "State", "name": "Tamil Nadu"}}}, faq_schema(l["faqs"])]

@@ -60,8 +60,8 @@ def proof():
 </div></section>'''
 
 
-def pricing_tabs(B, chart_html):
-    """Price chart and quick quote estimator as two tabs. Without JavaScript both panels simply show."""
+def quote_block(B, intro="Hello Sisco Digital, here is the quote I built on your website."):
+    """Quick quote estimator markup. One per page (fixed ids)."""
     I = B.I
     rs = lambda n: "₹" + format(n, ",")
     launch, biz, store = _price(B, "Launch website"), _price(B, "Business website"), _price(B, "Online store or custom site")
@@ -80,14 +80,8 @@ def pricing_tabs(B, chart_html):
              + opt("q-seo", starter, "Local Starter SEO", "Local Starter SEO", "Google and Google Maps in your area", rs(starter) + " a month")
              + opt("q-seo", growth, "Growth SEO and AI search", "Growth SEO and AI search", "More searches, monthly content, AI answers", rs(growth) + " a month")
              + opt("q-ads", ads, "Ads management", "Add ads management", "Google, Instagram and Facebook ads in your own account", rs(ads) + " a month", typ="checkbox"))
-    default = B.wa(f"Hello Sisco Digital, here is the quote I built on your website.\nWebsite: Launch website ({rs(launch)})\nPlease confirm this quote.")
-    return f'''<div class="tabs" role="tablist" aria-label="Pricing view">
-<button type="button" role="tab" id="tab-chart" aria-selected="true" aria-controls="panel-chart">Price chart</button>
-<button type="button" role="tab" id="tab-quote" aria-selected="false" aria-controls="panel-quote" tabindex="-1">Quick quote estimator</button>
-</div>
-<div role="tabpanel" id="panel-chart" aria-labelledby="tab-chart">{chart_html}</div>
-<div role="tabpanel" id="panel-quote" aria-labelledby="tab-quote">
-<div class="est" data-quote>
+    default = B.wa(f"{intro}\nWebsite: Launch website ({rs(launch)})\nPlease confirm this quote.")
+    return f'''<div class="est" data-quote data-intro="{B.esc(intro)}">
 <div>
 <fieldset><legend>1. Your website<small>you pay once</small></legend>{site}</fieldset>
 <fieldset><legend>2. Monthly marketing<small>optional, stop any time</small></legend>{month}</fieldset>
@@ -97,8 +91,26 @@ def pricing_tabs(B, chart_html):
 <a class="btn btn-tur" id="q-send" href="{default}">{I["wa"]}Send quote via WhatsApp</a>
 <p>The number here is the number on your invoice. Ad budget is paid by you to Google or Meta, and ads management is 15% of ad spend if that is higher than {rs(ads)}.</p>
 </aside>
-</div>
 </div>'''
+
+
+def pricing_tabs(B, chart_html):
+    """Price chart and quick quote estimator as two tabs. Without JavaScript both panels simply show."""
+    return f'''<div class="tabs" role="tablist" aria-label="Pricing view">
+<button type="button" role="tab" id="tab-chart" aria-selected="true" aria-controls="panel-chart">Price chart</button>
+<button type="button" role="tab" id="tab-quote" aria-selected="false" aria-controls="panel-quote" tabindex="-1">Quick quote estimator</button>
+</div>
+<div role="tabpanel" id="panel-chart" aria-labelledby="tab-chart">{chart_html}</div>
+<div role="tabpanel" id="panel-quote" aria-labelledby="tab-quote">
+{quote_block(B)}
+</div>'''
+
+
+def quote_section(B, intro, heading="Work out your price in a minute.", lede="Choose a website and, if you want more customers from it, a monthly plan. The total is the number on your invoice."):
+    return f'''<section class="sec" id="quick-quote"><div class="wrap">
+<div class="head" data-reveal><h2>{heading}</h2><p>{lede}</p></div>
+{quote_block(B, intro)}
+</div></section>'''
 
 
 def why_grid():
@@ -112,14 +124,14 @@ def why_grid():
 </div>'''
 
 
-def audit_banner():
+def audit_banner(context=""):
     """Two-field lead capture. Uses the site's existing form[data-wa] handler, which opens WhatsApp with the details written out."""
-    return '''<section class="sec-tight" id="free-audit"><div class="wrap">
+    return f'''<section class="sec-tight" id="free-audit"><div class="wrap">
 <div class="audit" data-reveal>
 <div><h2>Get a free <em>5-minute</em> website and Google Maps audit.</h2><p>Not ready to chat yet? Leave two details. We look at how your business shows up on Google today and send you what to fix first, in plain words.</p></div>
-<form class="audit-form" data-wa="Hello Sisco Digital, please send me the free website and Google Maps audit.">
+<form class="audit-form" data-wa="Hello Sisco Digital, please send me the free website and Google Maps audit.{(" (" + context + ")") if context else ""}">
 <label>Business name or website<input type="text" name="business" data-label="Business or website" autocomplete="organization" placeholder="Your shop or www.yoursite.com" required></label>
-<label>Your WhatsApp number<input type="tel" name="whatsapp" data-label="My WhatsApp number" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" placeholder="e.g. 98765 43210" required></label>
+<label>Your WhatsApp number<input type="tel" name="whatsapp" data-label="My WhatsApp number" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{{10,15}}" placeholder="e.g. 98765 43210" required></label>
 <button class="btn btn-tur" type="submit">Get my free audit</button>
 <small>This opens WhatsApp with your details filled in, so the audit reaches you there. No charge and no obligation.</small>
 </form>
