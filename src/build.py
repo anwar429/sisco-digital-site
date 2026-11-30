@@ -7,6 +7,8 @@ from extra import EXTRA_SERVICES, EXTRA_INDUSTRIES
 from towns import TOWNS, LOCAL, NEAR
 from depth import DEPTH
 LOCATIONS = LOCATIONS + TOWNS
+from guides_more import GUIDES_MORE
+GUIDES = GUIDES + GUIDES_MORE  # one guide for each service that had none
 INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
 GA_ID = "G-831FBM27GG"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
@@ -16,7 +18,7 @@ OUT = os.path.dirname(SRC)
 SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
-TODAY = "2026-11-30"
+TODAY = "2026-12-01"
 ASSET_V = "20261203"
 SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
@@ -281,7 +283,7 @@ def home():
 </div></section>
 {cta()}'''
     page("/", "Web Design and SEO Company in Trichy | Sisco Digital",
-         "Sisco Digital builds websites and runs SEO, Google Maps, ads and AI search for businesses in Trichy and across central Tamil Nadu. Fixed prices from ₹14,999.",
+         "Sisco Digital builds websites and runs SEO, Google Maps, ads and AI search for businesses in Trichy and central Tamil Nadu. Fixed prices from ₹14,999.",
          body, schema=[faq_schema(HOME_FAQ)], prio="1.0")
 
 # ---------- SERVICES ----------
@@ -304,7 +306,7 @@ def services():
         IND = {x["slug"]: x for x in INDUSTRIES}
         GD = {g["slug"]: g for g in GUIDES}
         links = "".join(f'<a href="/industries/{k}/">{IND[k]["name"]}</a>' for k in d["ind"]) + "".join(f'<a href="/locations/{l["slug"]}/">{l["city"]}</a>' for l in LOCATIONS)
-        gl = f'<p style="margin-top:22px"><a class="tlink" href="/guides/{d["guide"]}/">Read the guide: {GD[d["guide"]]["h1"]}</a></p>' if d["guide"] else ""
+        gl = f'<p style="margin-top:22px"><a class="tlink" href="/guides/{d["guide"]}/">Read the guide: {GD[d["guide"]]["h1"]}</a></p>' if d["guide"] else '<p style="margin-top:22px"><a class="tlink" href="/guides/">Read our guides on websites, SEO and AI search</a></p>'
         body = phero(cr, s["h1"], s["lede"], mock(s["mock"]), f'<p class="pricetag"><b>{s["prices"][0][2]}</b> {s["prices"][0][3]}</p>', kw=skw) + f'''
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What is included.</h2><p class="lede" style="margin-top:20px">{s["fit"]}</p></div>{points(s["inc"])}</div></section>
 <section class="sec"><div class="wrap"><div class="head" data-reveal><h2>What it costs.</h2><p>Fixed prices. The number here is the number on your invoice.</p></div>{chart([(s["name"], "", pr)])}<p style="margin-top:24px" data-reveal><a class="tlink" href="/pricing/">Compare with all plans</a></p></div></section>
@@ -344,21 +346,33 @@ def pricing():
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>The words, explained.</h2><p class="lede" style="margin-top:20px">You should not need a dictionary to buy a website.</p></div>{points(gl)}</div></section>
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions about price.</h2></div>{faq_html(qs)}</div></section>{cta()}'''
     offers = [{"@type": "Offer", "name": n, "description": d, "priceCurrency": "INR", "price": re.sub(r"[^\d]", "", p)} for _, _, its in CHART for n, d, p, per, _ in its]
-    page("/pricing/", "Website and SEO Pricing in Trichy | Sisco Digital", "Every Sisco Digital price in one chart: websites from ₹14,999, SEO from ₹7,999 a month, ads management ₹7,500 a month. No lock-in. Build your plan online.", body, crumbs=[("Pricing", None)],
+    page("/pricing/", "Fixed Website and SEO Pricing in Trichy | Sisco Digital", "Every Sisco Digital price in one chart: websites from ₹14,999, SEO from ₹7,999 a month, ads management ₹7,500 a month. No lock-in. Build your plan online.", body, crumbs=[("Pricing", None)],
          schema=[{"@type": "OfferCatalog", "name": "Sisco Digital price list", "itemListElement": offers}, faq_schema(qs)], prio="0.9")
 
 # ---------- INDUSTRIES ----------
+# Which guide each industry page points to in its body (one contextual link per page).
+IND_GUIDE = {"clinics-hospitals": "rank-on-google-maps-trichy", "schools-colleges": "rank-on-google-maps-trichy",
+             "shops-showrooms": "rank-on-google-maps-trichy", "restaurants-hotels": "rank-on-google-maps-trichy",
+             "manufacturers-exporters": "what-is-ai-search-geo", "travel-agencies": "what-is-ai-search-geo",
+             "builders-real-estate": "website-cost-in-trichy", "recruitment-staffing": "website-cost-in-trichy"}
+# City pages: Trichy gets the Trichy Maps guide; other cities get the price and AI search guides (prices are the same everywhere).
+LOC_GUIDES = {"trichy": ["rank-on-google-maps-trichy", "website-cost-in-trichy", "what-is-ai-search-geo"]}
+LOC_GUIDES_DEFAULT = ["website-cost-in-trichy", "what-is-ai-search-geo"]
+
 def industries():
     body = phero([("Industries", None)], "Marketing that starts from your customer's search.", "We work mostly with six kinds of business in and around Trichy. For each one we already know the searches that matter, the questions customers ask and what makes them choose.") + f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="vh">Industries we work with</h2>{ind_tiles()}<div class="note" data-reveal style="margin-top:36px">Your trade is not listed? We work with coaching centres, salons, travel agents, event halls, professionals and many others. <a class="tlink" href="/contact/">Tell us about your business</a>.</div></div></section>' + cta()
-    page("/industries/", "Industries We Serve in Trichy | Sisco Digital", "Websites, SEO and digital marketing for clinics, schools, shops, manufacturers, restaurants and builders in Trichy and central Tamil Nadu.", body, crumbs=[("Industries", None)], prio="0.8")
+    page("/industries/", "Industries We Serve in Trichy and Tamil Nadu | Sisco Digital", "Websites, SEO and digital marketing for clinics, schools, shops, manufacturers, restaurants and builders in Trichy. See how we work with your trade.", body, crumbs=[("Industries", None)], prio="0.8")
     for x in INDUSTRIES:
         path = f'/industries/{x["slug"]}/'
         cr = [("Industries", "/industries/"), (x["name"], None)]
         sr = '<div class="mock" aria-hidden="true"><div class="mock-body">' + "".join(f'<div class="li pop q" style="--i:{n*2}">{I["search"]}{q}</div>' for n, q in enumerate(x["searches"])) + '<span class="tag pop" style="--i:9">What your customers type</span></div></div>'
         others = "".join(f'<a href="/industries/{o["slug"]}/">{o["name"]}</a>' for o in INDUSTRIES if o is not x)
+        GD = {g["slug"]: g for g in GUIDES}
+        gslug = IND_GUIDE[x["slug"]]
+        ig = f'<p style="margin-top:18px" data-reveal><a class="tlink" href="/guides/{gslug}/">Read the guide: {GD[gslug]["h1"]}</a></p>'
         body = phero(cr, x["h1"], x["lede"], sr, kw=x["title"].split(" | ")[0]) + f'''
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What works for {x["name"].lower()}.</h2><p class="lede" style="margin-top:20px">{x["body"]}</p></div>{points(x["needs"])}</div></section>
-<section class="sec"><div class="wrap split even"><div data-reveal><h2>Where to start.</h2></div><div data-reveal style="--i:1"><p class="lede">For most {x["name"].lower()}, we suggest: <strong style="color:var(--ink)">{x["start"]}</strong>.</p><p style="margin-top:18px">Every plan and price is in one chart, and you can stop monthly work at any time.</p><div class="btns" style="margin-top:26px"><a class="btn btn-pri" href="/pricing/">See all prices</a><a class="btn btn-line" href="/free-website-audit/">Get a free website audit</a></div></div></div></section>
+<section class="sec"><div class="wrap split even"><div data-reveal><h2>Where to start.</h2></div><div data-reveal style="--i:1"><p class="lede">For most {x["name"].lower()}, we suggest: <strong style="color:var(--ink)">{x["start"]}</strong>.</p><p style="margin-top:18px">Every plan and price is in one chart, and you can stop monthly work at any time.</p><div class="btns" style="margin-top:26px"><a class="btn btn-pri" href="/pricing/">See all prices</a><a class="btn btn-line" href="/free-website-audit/">Get a free website audit</a></div>{ig}</div></div></section>
 {homepage.quote_section(sys.modules[__name__], f"Hello Sisco Digital, I run a business in {x['name'].lower()}. Here is the quote I built on your website.")}
 {homepage.audit_banner(x["name"])}
 <section class="sec-tight mist"><div class="wrap"><h3 style="margin-bottom:18px">Other industries we work with</h3><div class="chips">{others}</div></div></section>{cta()}'''
@@ -371,7 +385,7 @@ def locations():
     IND = {x["slug"]: x for x in INDUSTRIES}
     tiles = "".join(f'<a class="tile" href="/locations/{l["slug"]}/" data-reveal style="--i:{n % 3}"><h3>{l["city"]}</h3><p>{l["lede"].split(". ")[0]}.</p></a>' for n, l in enumerate(LOCATIONS))
     body = phero([("Areas", None)], "One Trichy office. Nine cities and towns, and the places between.", "We work with businesses across central Tamil Nadu on the same published prices. Our only office is in Thillai Nagar, Trichy. Everywhere else we work by phone, WhatsApp and video call, and visit when a project needs it.") + f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="vh">Cities and towns we serve</h2><div class="grid3" style="gap:24px">{tiles}</div></div></section>' + cta()
-    page("/locations/", "Areas We Serve in Tamil Nadu | Sisco Digital", "Sisco Digital serves Trichy, Madurai, Thanjavur, Karur, Pudukkottai, Dindigul, Kumbakonam, Namakkal and Karaikudi from one office in Trichy.", body, crumbs=[("Areas", None)],
+    page("/locations/", "Areas We Serve Across Tamil Nadu from Trichy | Sisco Digital", "Sisco Digital serves Trichy, Madurai, Thanjavur, Karur, Pudukkottai, Dindigul, Kumbakonam, Namakkal and Karaikudi from one office in Trichy.", body, crumbs=[("Areas", None)],
          schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": l["city"], "url": f'{SITE}/locations/{l["slug"]}/'} for i, l in enumerate(LOCATIONS)]}])
     for l in LOCATIONS:
         x = dict(LOCAL.get(l["slug"], {}), **l)
@@ -383,6 +397,9 @@ def locations():
             served = f'We do not have an office in {l["city"]}. The work is done from our Trichy office, {x["dist"]}, by phone, WhatsApp and video call, with visits when a project needs it.'
         near = "".join(f'<a href="/locations/{k}/">{LD[k]["city"]}</a>' for k in NEAR[l["slug"]])
         inds = "".join(f'<a href="/industries/{k}/">{IND[k]["name"]}</a>' for k in x["inds"])
+        GD = {g["slug"]: g for g in GUIDES}
+        lg = " &middot; ".join(f'<a class="tlink" href="/guides/{s}/">{GD[s]["h1"]}</a>' for s in LOC_GUIDES.get(l["slug"], LOC_GUIDES_DEFAULT))
+        guide_line = f'<p style="margin-top:22px">Related guides: {lg}</p>'
         th = "Area by area." if l["slug"] == "trichy" else f'What works for {l["city"]} businesses.'
         body = phero(cr, l["h1"], l["lede"], kw=l["title"].split(" | ")[0]) + f'''
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>How {l["city"]} searches.</h2><div class="chips" style="margin-top:26px">{"".join(f"<span>{a}</span>" for a in l["areas"])}</div><p class="served">{served}</p></div><div class="prose" data-reveal style="--i:1">{"".join(f"<p>{p}</p>" for p in l["paras"])}</div></div></section>
@@ -391,7 +408,7 @@ def locations():
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions from {l["city"]}.</h2></div>{faq_html(l["faqs"])}</div></section>
 {homepage.quote_section(sys.modules[__name__], f"Hello Sisco Digital, my business is in {l['city']}. Here is the quote I built on your website.", lede=f"The same published prices in {l['city']} as in Trichy. Choose a website and, if you want more customers from it, a monthly plan.")}
 {homepage.audit_banner(l["city"])}
-<section class="sec-tight mist"><div class="wrap"><h2 style="font-size:1.35rem;margin-bottom:18px">Industries and nearby areas.</h2><div class="chips">{inds}{near}<a href="/locations/">All areas</a></div></div></section>{cta()}'''
+<section class="sec-tight mist"><div class="wrap"><h2 style="font-size:1.35rem;margin-bottom:18px">Industries and nearby areas.</h2><div class="chips">{inds}{near}<a href="/locations/">All areas</a></div>{guide_line}</div></section>{cta()}'''
         sch = [{"@type": "Service", "name": l["title"].split(" | ")[0], "serviceType": "Web design, SEO and digital marketing", "description": l["desc"], "provider": {"@id": SITE + "/#org"}, "url": SITE + path,
                 "areaServed": {"@type": "City", "name": "Tiruchirappalli" if l["slug"] == "trichy" else l["city"], "containedInPlace": {"@type": "State", "name": "Tamil Nadu"}}}, faq_schema(l["faqs"])]
         page(path, l["title"], l["desc"], body, crumbs=cr, schema=sch, prio="0.8")
@@ -421,7 +438,7 @@ def company():
     body = phero([("How we work", None)], "From first call to first enquiry.", "Five steps, the same for every client. You always know what happens next, what it costs and who is responsible.") + \
         '<section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>The five steps.</h2><p class="lede" style="margin-top:20px">Scroll and the line fills as you go. Each step ends with something you can hold us to.</p></div><ol class="rail track">' + "".join(f'<li><div><h3>{a}</h3><p>{b}</p><small>{w}</small></div></li>' for (a, b), w in zip(steps, ["You decide whether to go further", "You hold a written price", "You approve the design first", "You own the site and the accounts", "You can stop any month"])) + '</ol></div></section>' + \
         f'<section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>What we need from you.</h2></div>{points([("Thirty minutes to begin","One conversation gives us most of what we need."),("Your logo and photographs","Phone photos are fine. If you have neither, we can help."),("A list of services and prices","Whatever you already hand to customers."),("Quick approvals","A reply within a day or two keeps your launch date on track.")])}</div></section>' + cta()
-    page("/process/", "How We Work | Sisco Digital, Trichy", "How Sisco Digital takes a Trichy business from first conversation to a live website and monthly enquiries, in five clear steps with fixed prices.", body, crumbs=[("How we work", None)])
+    page("/process/", "How Sisco Digital Works, Step by Step | Sisco Digital", "How Sisco Digital takes a Trichy business from first conversation to a live website and monthly enquiries, in five clear steps with fixed prices.", body, crumbs=[("How we work", None)])
 
     form = f'''<form class="form" data-wa="Hello Sisco Digital, please review my website."><label>Your website address<input name="site" data-label="Website" placeholder="www.yourbusiness.com" required></label>
 <div class="two"><label>Your name<input name="name" data-label="Name" autocomplete="name" required></label><label>Business type<input name="biz" data-label="Business" placeholder="Dental clinic, school, showroom"></label></div>
@@ -431,7 +448,7 @@ def company():
     body = phero([("Free website audit", None)], "Find out why your website is not bringing calls.", "Send us your website address. Within two working days we reply with a one-page review in plain words: what is working, what is not, and the three fixes that would matter most. No charge and no obligation.", btns='<a class="btn btn-pri" href="#check">Check my website now</a><a class="btn btn-line" href="#audit">Ask for a human review</a>') + \
         f'<section class="sec" id="check" style="padding-top:0"><div class="wrap"><div class="lcheck" data-audit><form class="lc-form"><label for="lc-url">Your website address</label><div class="lc-row"><input id="lc-url" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required><button class="btn btn-tur" type="submit">Check now{I["arrow"]}</button></div><p class="lc-note">Runs a live phone test with Google PageSpeed Insights. It takes up to a minute. We do not store the address.</p></form><div class="lc-out" aria-live="polite" hidden><p class="lc-msg"></p><div class="lc-scores"></div><dl class="lc-facts"></dl><p class="lc-read"></p><a class="btn btn-pri lc-wa" href="#">{I["wa"]}Send these results for a human review</a></div></div></div></section>' + \
         f'<section class="sec mist" id="audit"><div class="wrap split"><div class="sticky" data-reveal><h2>What we check.</h2><div style="margin-top:28px">{points([("Speed on a phone","How long a visitor waits on a mobile connection."),("What Google sees","Titles, descriptions, structure and errors."),("Your Google Maps listing","Category, completeness, reviews and activity."),("How easy it is to contact you","Whether a visitor can call or message in one tap."),("Whether AI assistants can read it","If ChatGPT and Gemini can understand what you offer.")])}</div></div><div data-reveal style="--i:1">{form}</div></div></section>'
-    page("/free-website-audit/", "Free Website Audit for Trichy Businesses | Sisco Digital", "Get a free one-page review of your website and Google listing from Sisco Digital, Trichy: speed, SEO, Maps and AI readiness, with the three fixes that matter.", body, crumbs=[("Free website audit", None)], prio="0.8")
+    page("/free-website-audit/", "Free Website Audit for Trichy Businesses | Sisco Digital", "Get a free one-page review of your website and Google listing from Sisco Digital, Trichy: speed, SEO, Maps and AI readiness, plus three fixes that matter.", body, crumbs=[("Free website audit", None)], prio="0.8")
 
     form = f'''<form class="form" data-wa="Hello Sisco Digital, I have an enquiry from your website."><div class="two"><label>Your name<input name="name" data-label="Name" autocomplete="name" required></label><label>Business name<input name="biz" data-label="Business"></label></div>
 <label>What do you need?<select name="need" data-label="Need"><option>A new website</option><option>SEO and Google Maps</option><option>Ads</option><option>Social media</option><option>AI chat assistant</option><option>Online store</option><option>Not sure, please advise</option></select></label>
@@ -445,13 +462,13 @@ def company():
 <div><h3>Hours</h3><p>Monday to Saturday, 9:30 am to 6:30 pm<br>Closed on Sunday</p></div>
 <div><h3>Landmark</h3><p>Opposite Curis Hospital, near Karuppu Samy Kovil.</p></div></div>
 <div data-reveal style="--i:1">{form}</div></div></section>'''
-    page("/contact/", "Contact Sisco Digital | Thillai Nagar, Trichy", "Call or WhatsApp Sisco Digital on +91 97868 88866, or visit D9, NBA Tower, Thillai Nagar 11th C Cross, Trichy 620018. Open Monday to Saturday.", body, crumbs=[("Contact", None)], ptype="ContactPage", prio="0.8")
+    page("/contact/", "Contact Sisco Digital in Thillai Nagar, Trichy, Tamil Nadu", "Call or WhatsApp Sisco Digital on +91 97868 88866, or visit D9, NBA Tower, Thillai Nagar 11th C Cross, Trichy 620018. Open Monday to Saturday.", body, crumbs=[("Contact", None)], ptype="ContactPage", prio="0.8")
 
     allq = HOME_FAQ + FAQ_MORE
     body = phero([("Questions", None)], "Questions, answered plainly.", "The things business owners in Trichy ask us most, about websites, SEO, prices and how we work. If yours is not here, ask us on WhatsApp.") + f'<section class="sec" style="padding-top:0"><div class="wrap" style="max-width:900px">{faq_html(allq)}</div></section>' + cta()
-    page("/faq/", "Website and SEO Questions Answered | Sisco Digital, Trichy", "Straight answers about website cost, timelines, SEO results, ownership, payment terms and AI search from Sisco Digital in Trichy.", body, crumbs=[("Questions", None)], schema=[faq_schema(allq)])
+    page("/faq/", "Website and SEO Questions Answered | Sisco Digital", "Straight answers from Sisco Digital in Trichy about website cost, timelines, SEO, ownership, payment terms and AI search. Read them before you call.", body, crumbs=[("Questions", None)], schema=[faq_schema(allq)])
 
-    legal = {"privacy-policy": ("Privacy policy", "How Sisco Digital handles information from visitors to siscodigital.com.", """
+    legal = {"privacy-policy": ("Privacy Policy for Sisco Digital in Trichy", "How Sisco Digital handles information from visitors to siscodigital.com, including enquiries through our website forms and WhatsApp, and how we protect it.", """
 <p>Last updated: 29 November 2026.</p>
 <h2>What this website collects</h2>
 <p>The enquiry forms on this website do not store your details. When you press send, your message opens in WhatsApp on your own device and is sent to us only if you choose to send it.</p>
@@ -464,7 +481,7 @@ def company():
 <p>You can ask us to correct or delete the information we hold about you at any time by messaging +91 97868 88866.</p>
 <h2>Contact</h2>
 <p>Sisco Digital, D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, Trichy 620018.</p>"""),
-     "terms": ("Terms of service", "The terms on which Sisco Digital provides websites and marketing services.", """
+     "terms": ("Terms of Service for Sisco Digital Clients", "The terms on which Sisco Digital provides websites, SEO and ads to clients in Trichy and across Tamil Nadu. Please read them before you start.", """
 <p>Last updated: 29 November 2026.</p>
 <h2>Prices and payment</h2>
 <p>Prices are as published on our pricing page on the day you confirm your order. Website projects are paid 50% to begin and 50% before the site goes live. Monthly plans are billed at the start of each month.</p>
@@ -489,7 +506,7 @@ def company():
 def guides():
     tiles = "".join(f'<a class="tile" href="/guides/{g["slug"]}/" data-reveal style="--i:{n}"><h3>{g["h1"]}</h3><p>{g["desc"]}</p></a>' for n, g in enumerate(GUIDES))
     body = phero([("Guides", None)], "Plain guides for business owners.", "No jargon and no sales pitch. Written from what we see working, and not working, for businesses in Trichy.", btns=" ") + f'<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="vh">All guides</h2><div class="grid3">{tiles}</div></div></section>' + cta()
-    page("/guides/", "Guides on Websites, SEO and AI Search | Sisco Digital", "Practical guides for Tamil Nadu business owners: what a website costs in Trichy, how to rank on Google Maps, and how AI search works.", body, crumbs=[("Guides", None)],
+    page("/guides/", "Guides on Websites, SEO and AI Search | Sisco Digital", "Practical guides for Tamil Nadu business owners: what a website costs in Trichy, how to rank on Google Maps, and how AI search works, in plain words.", body, crumbs=[("Guides", None)],
          schema=[{"@type": "Blog", "url": SITE + "/guides/", "blogPost": [{"@type": "BlogPosting", "headline": g["title"], "url": f'{SITE}/guides/{g["slug"]}/'} for g in GUIDES]}])
     for g in GUIDES:
         path = f'/guides/{g["slug"]}/'
@@ -499,14 +516,29 @@ def guides():
         page(path, g["title"] + " | Sisco Digital", g["desc"], body, crumbs=cr, og_type="article",
              schema=[{"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": g["date"], "dateModified": g["date"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + path, "image": SITE + "/og.png", "inLanguage": "en-IN"}])
 
+def page_lastmod(path):
+    """Real last-change date for a page: its last git commit date, or today if it has uncommitted edits."""
+    import subprocess
+    rel = "index.html" if path == "/" else path.lstrip("/") + ("" if path.endswith("/") or path.endswith(".html") else "/") + ("index.html" if not path.endswith(".html") else "")
+    rel = rel.replace("//", "/")
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=OUT, capture_output=True, text=True, timeout=30).stdout.strip()
+        if dirty:
+            return TODAY
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=OUT, capture_output=True, text=True, timeout=30).stdout.strip()
+        return d or TODAY
+    except Exception:
+        return TODAY
+
 # ---------- STATIC FILES ----------
 def statics():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     for f, xs in (("site.css", ("experience.css", "home.css")), ("site.js", ("experience.js", "home.js"))): open(os.path.join(OUT, "assets", f), "w", encoding="utf-8").write("".join(open(os.path.join(SRC, n), encoding="utf-8").read() + "\n" for n in (f,) + xs))
     open(os.path.join(OUT, "favicon.svg"), "w").write(LOGO.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for p, d, pr in PAGES) + "</urlset>\n"
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{page_lastmod(p)}</lastmod><priority>{pr}</priority></url>\n" for p, d, pr in PAGES) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-    bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Bingbot"])
+    # Explicit allow for the search and answer crawlers, so none of them depends on the wildcard rule.
+    bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended"])
     open(os.path.join(OUT, "robots.txt"), "w").write(bots + f"Sitemap: {SITE}/sitemap.xml\n")
     ll = f"# Sisco Digital\n\n> Web design, SEO, Google Maps, ads and AI search company in Trichy (Tiruchirappalli), Tamil Nadu, India. From the team behind Sisco Jobs. Fixed, published prices and no lock-in contracts.\n\n- Office: {ADDR}\n- Phone and WhatsApp: {PHONE_D}\n- Hours: Monday to Saturday, 9:30 am to 6:30 pm IST\n- Areas served: " + ", ".join(l["city"] for l in LOCATIONS) + " (one office, in Trichy; other areas are served remotely)\n\n## Prices (INR)\n\n"
     for g, sub, its in CHART:
@@ -526,3 +558,5 @@ if __name__ == "__main__":
     experience.build(sys.modules[__name__])
     statics()
     print(len(PAGES), "indexable pages")
+    import check_meta
+    check_meta.run(OUT)  # fails the build if any indexable page breaks the meta rules
