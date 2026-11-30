@@ -46,11 +46,11 @@ def esc(s): return html.escape(s, quote=True)
 
 ORG = {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "Sisco Digital", "url": SITE + "/",
  "description": "Web design, SEO, Google Maps, ads and AI search company in Trichy, Tamil Nadu.",
- "telephone": PHONE, "image": SITE + "/og.png", "logo": SITE + "/favicon.svg", "priceRange": "₹₹",
+ "telephone": PHONE, "email": "hello@siscodigital.com", "image": SITE + "/og.png", "logo": SITE + "/favicon.svg", "priceRange": "₹₹",
  "address": {"@type": "PostalAddress", "streetAddress": "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross", "addressLocality": "Tiruchirappalli", "addressRegion": "Tamil Nadu", "postalCode": "620018", "addressCountry": "IN"},
  "areaServed": [{"@type": "City", "name": n} for n in ["Tiruchirappalli", "Madurai", "Thanjavur", "Karur", "Pudukkottai", "Dindigul", "Kumbakonam", "Namakkal", "Karaikudi"]],
  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "18:30"}],
- "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "availableLanguage": ["English", "Tamil"]},
+ "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "email": "hello@siscodigital.com", "availableLanguage": ["English", "Tamil"]},
  "foundingDate": "2026",
  "founder": {"@type": "Person", "name": "Anwar Sadat", "sameAs": "https://www.linkedin.com/in/anwarsadat"},
  "parentOrganization": {"@type": "Organization", "name": "Sisco Jobs", "url": "https://www.siscojobs.com/"},
@@ -87,7 +87,7 @@ def footer():
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div><a class="logo" href="/">{LOGO}<span>Sisco Digital</span></a>
-<address>{ADDR}<br><a href="tel:{PHONE}">{PHONE_D}</a><br>Monday to Saturday, 9:30 am to 6:30 pm</address></div>
+<address>{ADDR}<br><a href="tel:{PHONE}">{PHONE_D}</a><br><a href="mailto:hello@siscodigital.com">hello@siscodigital.com</a><br>Monday to Saturday, 9:30 am to 6:30 pm</address></div>
 <div><p class="fh">Services</p><ul>{sv}</ul></div>
 <div><p class="fh">Industries</p><ul>{ind}</ul></div>
 <div><p class="fh">Areas</p><ul>{loc}<li><a href="/locations/">All areas</a></li></ul></div>
