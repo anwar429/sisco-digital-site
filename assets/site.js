@@ -234,3 +234,29 @@
     calc(); show(0);
   }
 })();
+
+/* Phase 2: live website check. Calls /api/audit (Google PageSpeed Insights behind our own endpoint). If it fails, the visitor is pointed to the human review. */
+(function () {
+  var d = document, box = d.querySelector('[data-audit]'); if (!box) return;
+  var form = box.querySelector('form'), out = box.querySelector('.lc-out'), msg = box.querySelector('.lc-msg'), sc = box.querySelector('.lc-scores'), facts = box.querySelector('.lc-facts'), read = box.querySelector('.lc-read'), wa = box.querySelector('.lc-wa');
+  var el = function (t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  var num = (d.querySelector('a[href*="wa.me/"]') || { href: '' }).href.match(/wa\.me\/(\d+)/), NUM = num ? num[1] : '';
+  var say = function (t) { out.hidden = false; msg.textContent = t; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var url = form.url.value.trim(); if (!url) return;
+    box.classList.add('busy'); sc.replaceChildren(); facts.replaceChildren(); read.textContent = ''; wa.hidden = true; say('Testing ' + url + ' on a phone connection. This can take up to a minute.');
+    (window.dataLayer = window.dataLayer || []).push({ event: 'audit_check' });
+    fetch('/api/audit?url=' + encodeURIComponent(url)).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (r) {
+      box.classList.remove('busy');
+      if (!r.ok || !r.j.scores) { say(r.j.error || 'The live check is not available right now. Use the form below and we will review it by hand.'); wa.hidden = false; wa.textContent = 'Ask for a human review'; wa.href = '#audit'; return; }
+      var j = r.j, S = j.scores, names = [['speed', 'Speed on a phone'], ['seo', 'What Google sees'], ['access', 'Easy for everyone to use'], ['practice', 'Built safely']];
+      say('Results for ' + j.url);
+      names.forEach(function (n) { var v = S[n[0]]; if (v == null) return; var c = el('div', 'lc-s' + (v < 50 ? ' low' : v < 90 ? ' mid' : '')); c.style.setProperty('--v', v); c.append(el('i', '', String(v)), el('span', '', n[1])); sc.append(c); });
+      [['Main content appears in', j.lcp], ['Layout shift', j.cls], ['Page size', j.weight && j.weight.replace(/^Total size was /, '')]].forEach(function (f) { if (!f[1]) return; var w = el('div'); w.append(el('dt', '', f[0]), el('dd', '', f[1])); facts.append(w); });
+      var low = names.filter(function (n) { return S[n[0]] != null && S[n[0]] < 90; }).map(function (n) { return n[1].toLowerCase(); });
+      read.textContent = (low.length ? 'Below 90 out of 100: ' + low.join(', ') + '. ' : 'All four scores are 90 or above. ') + 'These are automated scores from one test. They do not cover your Google Maps listing, your wording or how easy it is to contact you; a person checks those in the free review.';
+      wa.hidden = false; wa.textContent = 'Send these results for a human review';
+      wa.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Hello Sisco Digital, I ran your live check on ' + j.url + '.\nSpeed ' + S.speed + ', Search ' + S.seo + ', Accessibility ' + S.access + ', Best practices ' + S.practice + '.\nPlease send me the free review.');
+    }).catch(function () { box.classList.remove('busy'); say('The live check is not available right now. Use the form below and we will review it by hand.'); wa.hidden = false; wa.textContent = 'Ask for a human review'; wa.href = '#audit'; });
+  });
+})();
