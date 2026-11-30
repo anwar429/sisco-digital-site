@@ -45,7 +45,7 @@ DEPTH = {
  "faqs": [("Can I start with a small budget?", "Yes. Most local businesses in Trichy start between ₹10,000 and ₹30,000 a month in ad spend. A month at that level is usually enough to learn which searches and audiences bring enquiries, and we tell you before you start if your market needs more."),
           ("How soon will enquiries come?", "Search ads can bring calls within days of going live. The first two or three weeks are for learning, and cost per enquiry usually falls after that."),
           ("Can I see what was spent?", "Yes. You have full access to the account at all times, and the monthly report shows spend, calls, messages and cost per enquiry.")],
- "ind": ["clinics-hospitals", "builders-real-estate", "schools-colleges"], "guide": None},
+ "ind": ["clinics-hospitals", "builders-real-estate", "schools-colleges"], "guide": "rank-on-google-maps-trichy"},
 "social": {
  "steps": [("Agree the plan for the month", "We send a calendar of posts and reel ideas built around your offers, festivals and the questions customers ask."),
            ("Collect your material", "You share photos and short clips from your phone. We tell you exactly what to shoot, and it takes a few minutes a week."),
@@ -54,7 +54,7 @@ DEPTH = {
  "faqs": [("Which platforms do you manage?", "Instagram and Facebook as standard, with the same content adapted for your Google Business Profile. Other platforms can be added if your customers use them."),
           ("How much time will it take from me?", "About fifteen minutes a week to send photos and approve posts."),
           ("Do you reply to comments and messages?", "We reply to simple questions during working hours and pass sales enquiries to you immediately. Prices and bookings are always confirmed by your team.")],
- "ind": ["restaurants-hotels", "shops-showrooms", "schools-colleges"], "guide": None},
+ "ind": ["restaurants-hotels", "shops-showrooms", "schools-colleges"], "guide": "social-media-posting-guide"},
 "bot": {
  "steps": [("Gather what it should know", "Your services, prices, timings, locations and the twenty questions customers ask most often."),
            ("Train and set the limits", "The assistant is given your information and told what it must never answer, such as medical advice or anything not on your price list."),
@@ -63,7 +63,7 @@ DEPTH = {
  "faqs": [("How do enquiries reach me?", "The assistant collects the name, number and need, then sends them to you on WhatsApp or by email at once. Nothing waits in a dashboard."),
           ("Which businesses get the most from it?", "Those that receive the same questions again and again or get enquiries after closing time: clinics, schools, coaching centres, travel agents and showrooms."),
           ("Can it book appointments?", "It can take a preferred date and time and pass it to your staff to confirm. Direct booking into your calendar is available in the WhatsApp automation plans.")],
- "ind": ["clinics-hospitals", "schools-colleges", "travel-agencies"], "guide": None},
+ "ind": ["clinics-hospitals", "schools-colleges", "travel-agencies"], "guide": "what-is-ai-search-geo"},
 "shop": {
  "steps": [("Plan the catalogue", "We agree categories, product details, shipping rules and return policy before any design begins."),
            ("Apply for the payment gateway", "The gateway account is opened in your business name. Approval needs your bank and business documents and usually takes a few days."),
@@ -81,7 +81,7 @@ DEPTH = {
  "faqs": [("How long does a logo take?", "It depends mostly on how quickly each round is reviewed. We agree a date with you at the brief, and most logos are finished within two weeks."),
           ("Can you design the logo in Tamil as well?", "Yes. We can prepare an English version, a Tamil version and a combined one that work together on a signboard."),
           ("Should I register the logo as a trademark?", "It is worth considering once you are settled on the name. We design the logo; registration is done through a trademark attorney, and we can supply the files they need.")],
- "ind": ["shops-showrooms", "restaurants-hotels", "clinics-hospitals"], "guide": None},
+ "ind": ["shops-showrooms", "restaurants-hotels", "clinics-hospitals"], "guide": "logo-branding-guide"},
 "care": {
  "steps": [("Take stock", "We record where your domain, hosting and email are registered, when each renews and who holds the logins."),
            ("Secure and back up", "Software is updated, the security certificate is checked and automatic backups are switched on."),
@@ -90,7 +90,7 @@ DEPTH = {
  "faqs": [("What happens if my website goes down?", "We check what failed, restore the site from backup if needed and tell you what happened and what we changed."),
           ("Do you keep my domain in my name?", "Yes, always. If it is currently registered in someone else's name, we help you move it to your own account."),
           ("Can I take only the yearly renewal?", "Yes. Care covers domain, hosting and security for the year. Care Plus adds regular content edits and a quarterly health check.")],
- "ind": ["clinics-hospitals", "schools-colleges", "manufacturers-exporters"], "guide": None},
+ "ind": ["clinics-hospitals", "schools-colleges", "manufacturers-exporters"], "guide": "website-cost-in-trichy"},
 "wa": {
  "steps": [("Map the conversations", "We list the questions customers send and decide which the system answers and which go straight to a person."),
            ("Register the number", "Your business is verified with Meta and the number is connected to the official WhatsApp Business Platform."),
@@ -99,7 +99,7 @@ DEPTH = {
  "faqs": [("Should I use my existing number or a new one?", "Most clients use a new number for automation and keep their existing number on the phone app as it is. We explain both options and what each means for your old chats before anything is moved."),
           ("How many staff can reply?", "Several people can answer from one number through a shared inbox, each with their own login, so customers see one business and you see who replied."),
           ("What is the difference from the AI chat assistant?", "The assistant answers open questions in its own words. WhatsApp automation runs fixed menus, bookings and reminders. Many businesses use both together.")],
- "ind": ["clinics-hospitals", "travel-agencies", "recruitment-staffing"], "guide": None},
+ "ind": ["clinics-hospitals", "travel-agencies", "recruitment-staffing"], "guide": "whatsapp-automation-guide"},
 "meta": {
  "steps": [("Connect the accounts", "Your Instagram page, Facebook page and ad account are linked under your own business, with tracking for messages and calls."),
            ("Choose the audience", "We target by locality, age and interest, so a salon in KK Nagar is not paying to reach people in Chennai."),
@@ -108,7 +108,7 @@ DEPTH = {
  "faqs": [("What works better, photos or reels?", "Reels usually reach more people for the same money. Photos of real work, real staff and real prices often bring the better enquiries. We test both."),
           ("Will the ads reach only my area?", "Yes. We set the radius or the localities, and we exclude places you cannot serve."),
           ("Who answers the WhatsApp messages?", "Your team, or an AI assistant if you add one. Speed matters: enquiries answered within a few minutes convert far better than those answered the next day.")],
- "ind": ["shops-showrooms", "restaurants-hotels", "builders-real-estate"], "guide": None},
+ "ind": ["shops-showrooms", "restaurants-hotels", "builders-real-estate"], "guide": "instagram-facebook-ads-guide"},
 "gbp": {
  "steps": [("Audit the listing", "We check the name, category, address pin, hours and duplicates against Google's rules."),
            ("Fix and complete", "Wrong details are corrected, missing sections are filled and duplicate listings are merged or removed."),
@@ -126,7 +126,7 @@ DEPTH = {
  "faqs": [("How many users can it have?", "As many as you need. Most CRM tools charge a licence per user, paid to the provider, and we help you choose a plan that fits."),
           ("Can it send WhatsApp follow-ups?", "Yes, when connected to the official WhatsApp Business Platform. We can set that up as part of the project."),
           ("We use Excel now. Will our data move across?", "Yes. We clean the sheet, remove duplicates and import it, so day one starts with your existing customers and open enquiries.")],
- "ind": ["builders-real-estate", "recruitment-staffing", "schools-colleges"], "guide": None},
+ "ind": ["builders-real-estate", "recruitment-staffing", "schools-colleges"], "guide": "crm-for-small-business-guide"},
 "soft": {
  "steps": [("Paid discovery", "We spend time with the people who will use the software and produce a written scope, screen sketches and a fixed quote."),
            ("Build in stages", "You see working software at regular intervals and can correct course early."),
@@ -135,7 +135,7 @@ DEPTH = {
  "faqs": [("What kind of software do you build?", "Web-based tools for small and mid-sized businesses: order and job tracking, booking systems, customer portals, attendance and payroll, and reports that replace spreadsheets."),
           ("What if my requirements change midway?", "Small changes are absorbed. Larger ones are quoted separately before work begins, so the price never moves without your agreement."),
           ("Where is my data kept?", "On a hosting account opened in your name, with daily backups. You hold the access and you own the data and the code.")],
- "ind": ["manufacturers-exporters", "recruitment-staffing", "schools-colleges"], "guide": None},
+ "ind": ["manufacturers-exporters", "recruitment-staffing", "schools-colleges"], "guide": "website-cost-in-trichy"},
 "consult": {
  "steps": [("Tell us the decision", "You describe what you are trying to decide: a vendor, a tool, a budget or where to start."),
            ("We look at the facts", "We review your website, listings, ad accounts or quotes before we meet, so the hour is spent on answers."),
@@ -144,5 +144,5 @@ DEPTH = {
  "faqs": [("Who is this for?", "Owners who are about to spend money on a website, software, ads or AI tools and want an independent view first."),
           ("Can you train my staff to use AI tools?", "Yes. The team workshop covers practical uses for your own work, such as drafting replies, summarising documents and preparing quotations, with clear rules on what not to share."),
           ("Do I have to buy your services afterwards?", "No. Many clients take the advice and carry it out with their own team or another vendor.")],
- "ind": ["manufacturers-exporters", "recruitment-staffing", "builders-real-estate"], "guide": None},
+ "ind": ["manufacturers-exporters", "recruitment-staffing", "builders-real-estate"], "guide": "what-is-ai-search-geo"},
 }

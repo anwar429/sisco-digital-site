@@ -4,8 +4,8 @@
 
 TOWNS = [
 {"slug": "pudukkottai", "city": "Pudukkottai", "dist": "about an hour by road",
- "title": "Web Design and SEO for Pudukkottai Businesses | Sisco Digital",
- "desc": "Websites, Google Maps ranking and SEO for Pudukkottai shops, clinics, schools and traders, delivered from our Trichy office an hour away. Websites from ₹14,999.",
+ "title": "Websites and SEO for Pudukkottai Businesses | Sisco Digital",
+ "desc": "Websites, Google Maps ranking and SEO for Pudukkottai shops, clinics, schools and traders, delivered from our Trichy office. Websites from ₹14,999.",
  "h1": "Websites and Google visibility for Pudukkottai businesses.",
  "lede": "Pudukkottai is about an hour from our Trichy office. We help its shops, clinics, schools and traders get found on Google by customers in the town and in the taluks around it, at the same published prices.",
  "areas": ["Pudukkottai town", "Thirumayam", "Aranthangi", "Alangudi", "Keeranur", "Viralimalai", "Illuppur", "Ponnamaravathi", "Gandarvakottai"],
@@ -24,7 +24,7 @@ TOWNS = [
 
 {"slug": "dindigul", "city": "Dindigul", "dist": "about two hours by road",
  "title": "Web Design and SEO for Dindigul Businesses | Sisco Digital",
- "desc": "Websites, SEO, Google Maps and ads for Dindigul manufacturers, restaurants, shops and schools, from our Trichy office at fixed published prices. From ₹14,999.",
+ "desc": "Websites, SEO, Google Maps and ads for Dindigul manufacturers, restaurants, shops and schools, from our Trichy office at fixed prices. From ₹14,999.",
  "h1": "Websites and search marketing for Dindigul businesses.",
  "lede": "Dindigul makes things and feeds people: locks, leather, textiles and a biryani known across the state. We help its manufacturers reach buyers elsewhere and its local businesses get found at home.",
  "areas": ["Dindigul town", "Begampur", "Palani", "Oddanchatram", "Batlagundu", "Nilakottai", "Vedasandur", "Natham", "Chinnalapatti", "Kodaikanal"],
@@ -43,7 +43,7 @@ TOWNS = [
 
 {"slug": "kumbakonam", "city": "Kumbakonam", "dist": "about two hours by road",
  "title": "Web Design and SEO for Kumbakonam Businesses | Sisco Digital",
- "desc": "Websites, online stores, Google Maps and SEO for Kumbakonam hotels, silk and brass traders, schools and clinics, from our Trichy office. Websites from ₹14,999.",
+ "desc": "Websites, Google Maps and SEO for Kumbakonam hotels, silk and brass traders, schools and clinics, from our Trichy office. Websites from ₹14,999.",
  "h1": "Websites and online stores for Kumbakonam businesses.",
  "lede": "Kumbakonam welcomes pilgrims all year and makes silk, brass and bronze that people want across India. We help its hotels and traders be found by visitors before they arrive and by buyers who will never visit.",
  "areas": ["Kumbakonam town", "Darasuram", "Swamimalai", "Thirubuvanam", "Nachiyar Koil", "Thiruvidaimarudur", "Papanasam", "Aduthurai", "Valangaiman"],
@@ -62,7 +62,7 @@ TOWNS = [
 
 {"slug": "namakkal", "city": "Namakkal", "dist": "about two hours by road",
  "title": "Web Design and SEO for Namakkal Businesses | Sisco Digital",
- "desc": "Websites and B2B SEO for Namakkal poultry, transport, body-building and education businesses, from our Trichy office at fixed published prices. From ₹14,999.",
+ "desc": "Websites and B2B SEO for Namakkal poultry, transport, body-building and education businesses, from our Trichy office at fixed prices. From ₹14,999.",
  "h1": "Websites and B2B search visibility for Namakkal businesses.",
  "lede": "Namakkal runs on eggs, trucks and education. Its buyers and parents are spread across India, and they search before they call. We build the websites and search visibility that put Namakkal businesses in front of them.",
  "areas": ["Namakkal town", "Tiruchengode", "Rasipuram", "Paramathi Velur", "Kumarapalayam", "Pallipalayam", "Mohanur", "Senthamangalam"],

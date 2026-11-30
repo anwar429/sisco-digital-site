@@ -139,7 +139,7 @@ def build(B):
 <li><div><h3>A fixed price in writing</h3><p>What is included, what is not, and the date it goes live.</p><small>Step 3</small></div></li>
 <li><div><h3>Work starts when you say so</h3><p>You approve the written price before any work begins.</p><small>Your decision</small></div></li></ol></div></section>
 {cta()}'''
-    page("/estimate/", "Website Cost Estimator | Sisco Digital, Trichy", "Answer five questions and see an indicative website price from Sisco Digital's published price list. Websites in Trichy from ₹14,999.", body, crumbs=[("Website estimate", None)], prio="0.8")
+    page("/estimate/", "Website Cost Estimator for Trichy Businesses | Sisco Digital", "Answer five questions and see an indicative website price from our published price list. Websites in Trichy from ₹14,999, monthly plans shown separately.", body, crumbs=[("Website estimate", None)], prio="0.8")
 
     # ---- Design gallery
     chips = '<div class="dchips" role="group" aria-label="Filter by industry"><button type="button" data-k="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-k="{d[0]}" aria-pressed="false">{d[1]}</button>' for d in DEMOS) + '</div>'
@@ -147,4 +147,4 @@ def build(B):
 <section class="sec" style="padding-top:0"><div class="wrap">{chips}<div class="dgrid">{"".join(demo_card(d, n) for n, d in enumerate(DEMOS))}</div></div></section>
 <section class="sec mist"><div class="wrap split even" style="align-items:center"><div data-reveal><h2>Old website? See what changes.</h2><p class="lede" style="margin-top:18px">Drag the handle to compare. The redesign leads with what a customer wants to know: what you do, where, when you are open and how to reach you.</p><p style="margin-top:14px;color:var(--mute);font-size:.92rem">A demonstration we drew, not a client project.</p></div>{before_after()}</div></section>
 {cta("Like one of these? We will design yours.", "Tell us which concept is closest, and we will talk through what your own website needs.")}'''
-    page("/design-gallery/", "Website Design Ideas by Industry | Sisco Digital", "Ten demonstration website concepts for clinics, schools, shops, travel, real estate and more, designed by Sisco Digital in Trichy.", body, crumbs=[("Design gallery", None)], prio="0.7")
+    page("/design-gallery/", "Website Design Ideas by Industry in Trichy | Sisco Digital", "Ten demonstration website concepts for clinics, schools, shops, travel and real estate, by Sisco Digital in Trichy. Browse them for your trade.", body, crumbs=[("Design gallery", None)], prio="0.7")
