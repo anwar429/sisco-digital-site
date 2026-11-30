@@ -399,6 +399,14 @@ h1 .kw{display:block;font:600 .95rem/1.35 var(--body);letter-spacing:0;color:var
 .split>*,.form label,.form .two>*{min-width:0}
 .form{grid-template-columns:minmax(0,1fr)}.form select{min-width:0;max-width:100%;text-overflow:ellipsis}
 
+/* Sisco Group strip (links to sister sites) */
+.ftr-grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 28px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+.ftr-grp-t{font:600 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ftr-grp-l{display:flex;flex-wrap:wrap;gap:10px 26px}
+.ftr-grp-l a{font-weight:600;font-size:.95rem;color:var(--ink)}
+.ftr-grp-l a i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px;font-size:.86rem}
+.ftr-grp+.ftr-btm{margin-top:22px}
+
 
 /* ==== Experience layer, Dec 2026 ====
    One motion language on top of the existing system. Signature effects only:
