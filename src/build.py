@@ -234,7 +234,7 @@ def home():
 <div class="btns hero-fade"><a class="btn btn-tur" href="{wa()}">{I["wa"]}Message us on WhatsApp</a><a class="btn btn-line" href="/estimate/">Estimate my website</a></div>
 <ul class="facts hero-fade"><li>{I["check"]}<span>Websites from <b>₹14,999</b></span></li><li>{I["check"]}<span>SEO from <b>₹7,999</b> a month</span></li><li>{I["check"]}<span><b>No lock-in</b> contracts</span></li></ul></div>
 {homepage.search_preview(sys.modules[__name__])}</div></section>
-{homepage.proof()}
+<!-- proof section removed until verified client material exists (see homepage.proof) -->
 
 <section class="sec" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap">
 <div class="head" data-reveal><h2>Everything between a search and a sale.</h2><p>Most businesses buy a website from one vendor, SEO from another and ads from a third, and nobody owns the result. We do all of it, so the parts work together and one person answers for the outcome.</p></div>
