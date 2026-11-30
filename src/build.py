@@ -5,7 +5,7 @@ from urllib.parse import quote
 from content import SERVICES, INDUSTRIES, LOCATIONS, GUIDES, HOME_FAQ, FAQ_MORE
 from extra import EXTRA_SERVICES, EXTRA_INDUSTRIES
 INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
-GA_ID = ""  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
+GA_ID = "G-831FBM27GG"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
@@ -411,7 +411,7 @@ def company():
 <p>Last updated: 29 November 2026.</p>
 <h2>What this website collects</h2>
 <p>The enquiry forms on this website do not store your details. When you press send, your message opens in WhatsApp on your own device and is sent to us only if you choose to send it.</p>
-<p>Our hosting provider records standard technical logs, such as the pages requested and the type of browser, to keep the site secure and running. We may use privacy-respecting analytics to count visits. We do not sell or share visitor information.</p>
+<p>Our hosting provider records standard technical logs, such as the pages requested and the type of browser, to keep the site secure and running. With your permission, we use Google Analytics to count visits and see which pages are useful; it sets a cookie on your device only after you choose Yes on the banner. We do not use advertising cookies. You can refuse, and you can change your choice at any time by clearing this site's data in your browser. We do not sell or share visitor information.</p>
 <h2>When you contact us</h2>
 <p>If you call or message us, we keep your name, number and the details of your enquiry so that we can reply and, if you become a client, do the work. We use this information only for that purpose.</p>
 <h2>Client accounts</h2>
