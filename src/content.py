@@ -436,7 +436,7 @@ HOME_FAQ = [
  ("How long does SEO take to work?","Google Maps improvements often show within four to eight weeks. Ranking a website for competitive searches usually takes three to six months. Anyone promising page one in a week is selling ads, or a trick that will not last."),
  ("Do you work with businesses outside Trichy?","Yes. We work with businesses in Madurai, Thanjavur, Karur, Pudukkottai and Dindigul from our Trichy office, by phone, video call and visits when needed."),
  ("What is AI search, and do I need it?","People now ask ChatGPT, Gemini and Perplexity for recommendations instead of scrolling Google. AI search work makes sure these assistants can read your website and have good reasons to name your business. It matters most if your customers research before they buy."),
- ("Is there a contract or lock-in?","No. Websites are a one-time payment. Monthly plans run month to month and you can stop at any time. Everything we build stays yours."),
+ ("Is there a contract or lock-in?","No. The website build itself is a one-time payment, with a small yearly renewal (₹4,999) for the domain, hosting and security certificate after the first year. Monthly plans run month to month and you can stop at any time. Everything we build stays yours."),
 ]
 
 FAQ_MORE = [

@@ -133,7 +133,7 @@ def audit_banner(context=""):
 <label>Business name or website<input type="text" name="business" data-label="Business or website" autocomplete="organization" placeholder="Your shop or www.yoursite.com" required></label>
 <label>Your WhatsApp number<input type="tel" name="whatsapp" data-label="My WhatsApp number" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{{10,15}}" placeholder="e.g. 98765 43210" required></label>
 <button class="btn btn-tur" type="submit">Get my free audit</button>
-<small>This opens WhatsApp with your details filled in, so the audit reaches you there. No charge and no obligation.</small>
+<small>This opens WhatsApp with your details filled in, so the audit reaches you there. No charge and no obligation. See our <a href="/privacy-policy/">Privacy Policy</a>.</small>
 </form>
 </div>
 </div></section>'''

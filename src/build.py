@@ -469,7 +469,7 @@ def company():
     page("/faq/", "Website and SEO Questions Answered | Sisco Digital", "Straight answers from Sisco Digital in Trichy about website cost, timelines, SEO, ownership, payment terms and AI search. Read them before you call.", body, crumbs=[("Questions", None)], schema=[faq_schema(allq)])
 
     legal = {"privacy-policy": ("Privacy Policy for Sisco Digital in Trichy", "How Sisco Digital handles information from visitors to siscodigital.com, including enquiries through our website forms and WhatsApp, and how we protect it.", """
-<p>Last updated: 29 November 2026.</p>
+<p>Last updated: 1 December 2026.</p>
 <h2>What this website collects</h2>
 <p>The enquiry forms on this website do not store your details. When you press send, your message opens in WhatsApp on your own device and is sent to us only if you choose to send it.</p>
 <p>Our hosting provider records standard technical logs, such as the pages requested and the type of browser, to keep the site secure and running. With your permission, we use Google Analytics to count visits and see which pages are useful; it sets a cookie on your device only after you choose Yes on the banner. We do not use advertising cookies. You can refuse, and you can change your choice at any time by clearing this site's data in your browser. We do not sell or share visitor information.</p>
@@ -478,13 +478,17 @@ def company():
 <h2>Client accounts</h2>
 <p>When we manage a website, Google Business Profile or advertising account for you, the account belongs to you. We access it only to do the agreed work and stop when you ask us to.</p>
 <h2>Your choices</h2>
-<p>You can ask us to correct or delete the information we hold about you at any time by messaging +91 97868 88866.</p>
+<p>You can ask us to correct or delete the information we hold about you at any time by messaging +91 97868 88866. We acknowledge such requests within 2 working days and resolve them within 30 days. We keep enquiry and client details only as long as needed to do the work or meet our legal and tax duties, then delete them.</p>
+<h2>Indian data protection law</h2>
+<p>We handle your personal data under India's Digital Personal Data Protection Act, 2023.</p>
 <h2>Contact</h2>
-<p>Sisco Digital, D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, Trichy 620018.</p>"""),
+<p>Sisco Digital is a brand of Sisco Jobs, a partnership firm registered in Tiruchirappalli, Tamil Nadu. Grievance contact: Anwar Sadat, Managing Partner. Sisco Digital, D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, Trichy 620018.</p>"""),
      "terms": ("Terms of Service for Sisco Digital Clients", "The terms on which Sisco Digital provides websites, SEO and ads to clients in Trichy and across Tamil Nadu. Please read them before you start.", """
-<p>Last updated: 29 November 2026.</p>
+<p>Last updated: 1 December 2026.</p>
 <h2>Prices and payment</h2>
-<p>Prices are as published on our pricing page on the day you confirm your order. Website projects are paid 50% to begin and 50% before the site goes live. Monthly plans are billed at the start of each month.</p>
+<p>Prices are as published on our pricing page on the day you confirm your order, and no GST is charged on top of them. Website projects are paid 50% to begin and 50% before the site goes live. Monthly plans are billed at the start of each month. After the first year, a website carries a ₹4,999 yearly renewal for the domain, hosting and security certificate; this is a separate yearly payment, not part of the one-time build price.</p>
+<h2>Website project refunds</h2>
+<p>The 50% paid to begin is refundable in full if we have not yet started design work. Once design or development has started, we refund only the share of work not yet delivered, judged against the plan agreed at the start. The final 50%, due before the site goes live, is not refundable once the site is handed over, except for a defect in our own work that we cannot fix within a reasonable time.</p>
 <h2>Monthly plans</h2>
 <p>Monthly plans run month to month with no minimum term. You may stop a plan by telling us before the next billing date. Fees already paid for the current month are not refunded.</p>
 <h2>Ownership</h2>
