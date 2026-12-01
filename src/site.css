@@ -302,7 +302,7 @@ a.tile:hover{transform:translateY(-5px);border-color:var(--forest);box-shadow:0 
 .cta p{color:#C9DAD1;font-size:1.15rem;margin:20px 0 0;max-width:34em}
 .cta .btns{justify-content:flex-end}
 .ftr{padding:clamp(52px,6vw,88px) 0 110px}
-.ftr-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:36px}
+.ftr-grid{display:grid;grid-template-columns:1.25fr 2.4fr 1fr 1fr;gap:28px 44px;align-items:start}
 .ftr h4{font:600 .95rem/1 var(--body);letter-spacing:0;color:var(--mute);margin-bottom:16px}
 .ftr li{margin-bottom:9px}
 .ftr a{text-decoration:none;font-size:.98rem}
@@ -348,6 +348,7 @@ a.tile:hover{transform:translateY(-5px);border-color:var(--forest);box-shadow:0 
   .seq{grid-template-columns:1fr 1fr;gap:36px 0}.seq-line{display:none}
   .grid3{grid-template-columns:1fr 1fr}
   .ftr-grid{grid-template-columns:1fr 1fr}
+  .ftr-brand,.ftr-svc{grid-column:1/-1}
   .row{grid-template-columns:1fr 52px;gap:8px 16px}
   .row h3{grid-column:1}.row p{grid-column:1}.row .from{grid-column:1}.row .go{grid-column:2;grid-row:1/4}
   .mbar{display:flex}
@@ -357,8 +358,7 @@ a.tile:hover{transform:translateY(-5px);border-color:var(--forest);box-shadow:0 
   .grid2,.grid3,.seq,.form .two,.cols3.keep{grid-template-columns:1fr}
   .sim{padding:13px;border-radius:20px}.sim-toast{right:8px;bottom:-26px}
   .sim-body{height:286px}
-  .ftr-grid{grid-template-columns:1fr 1fr;gap:28px 20px}
-  .ftr-grid>div:first-child{grid-column:1/-1}
+  .ftr-grid{gap:30px 20px}
   .btn{padding:15px 22px}
   .chart th,.chart td{padding:14px}
 }
@@ -399,10 +399,36 @@ h1 .kw{display:block;font:600 .95rem/1.35 var(--body);letter-spacing:0;color:var
 .split>*,.form label,.form .two>*{min-width:0}
 .form{grid-template-columns:minmax(0,1fr)}.form select{min-width:0;max-width:100%;text-overflow:ellipsis}
 
-/* Sisco Group strip (links to sister sites) */
-.ftr-grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 28px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
-.ftr-grp-t{font:600 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.ftr-grp-l{display:flex;flex-wrap:wrap;gap:10px 26px}
-.ftr-grp-l a{font-weight:600;font-size:.95rem;color:var(--ink)}
-.ftr-grp-l a i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px;font-size:.86rem}
-.ftr-grp+.ftr-btm{margin-top:22px}
+/* Footer: brand + contact, three link columns, chip rows, Sisco family cards */
+.ftr-tag{margin:16px 0 0;max-width:26em;color:var(--ink);font-size:1rem;line-height:1.5}
+.ftr address{margin-top:14px;line-height:1.55}
+.ftr-contact{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.ftr-contact li{margin:0;display:grid;gap:2px;font-size:.96rem;color:var(--mute);line-height:1.4}
+.ftr-contact span{font:700 .7rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);opacity:.8}
+.ftr-contact a{color:var(--ink);font-weight:600}
+.ftr-grid nav ul{list-style:none;margin:0;padding:0}
+.ftr-svc ul{columns:2;column-gap:36px}
+.ftr-svc li{break-inside:avoid}
+.ftr-grid li{margin:0 0 11px;line-height:1.35}
+.ftr-chips{margin-top:44px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:22px}
+.ftr-row{display:grid;grid-template-columns:172px 1fr;gap:12px 28px;align-items:start}
+.ftr-row .fh{margin:0;padding-top:9px;white-space:nowrap}
+.ftr .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.ftr .chips li{margin:0}
+.ftr .chips a{display:inline-block;font-size:.9rem;line-height:1;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.ftr .chips a:hover{text-decoration:none;border-color:var(--leaf);background:var(--mist);color:var(--leaf-d)}
+.ftr .chips .all a{border-style:dashed;font-weight:600}
+.ftr .chips .all a::after{content:" \2192"}
+.ftr-grp{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+.ftr-grp .fh{margin-bottom:16px}
+.ftr-grp-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ftr .ftr-grp-l a{display:grid;gap:5px;align-content:start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);transition:border-color .2s,transform .2s}
+.ftr .ftr-grp-l a:hover{text-decoration:none;border-color:var(--leaf);transform:translateY(-2px)}
+.ftr-grp-l b{font-weight:700;font-size:1rem}
+.ftr-grp-l a[target] b::after{content:" \2197";color:var(--mute);font-weight:400}
+.ftr-grp-l i{font-style:normal;font-size:.88rem;color:var(--mute);line-height:1.35}
+.ftr .ftr-grp-l a[aria-current]{background:var(--mist);border-color:transparent}
+.ftr-grp-l a[aria-current] i::after{content:" \00b7  You are here";color:var(--leaf-d);font-weight:600}
+.ftr-grp+.ftr-btm{margin-top:36px}
+@media (max-width:1020px){.ftr-grp-l{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ftr-row{grid-template-columns:1fr;gap:12px}.ftr-row .fh{padding-top:0}.ftr-svc ul{column-gap:20px}.ftr-chips{margin-top:34px}}

@@ -19,7 +19,7 @@ SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
 TODAY = "2026-12-01"
-ASSET_V = "20261203"
+ASSET_V = "20261204"
 SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
 
@@ -82,20 +82,27 @@ def header(path):
 <div class="sheet"><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/estimate/">Website estimate</a><a href="/design-gallery/">Design gallery</a><a href="/free-website-audit/">Free website audit</a><a href="/book-a-call/">Book a call</a><a href="/our-work/">Our work</a>
 <p class="sheet-h">Services</p>{sheet_s}</div>'''
 
+FOOT_SHORT = {"Google Business Profile management": "Google Business Profile", "AI chat and WhatsApp automation": "AI chat and WhatsApp"}
+
 def footer():
-    sv = "".join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES + EXTRA_SERVICES)
+    sv = "".join(f'<li><a href="/services/{s["slug"]}/">{FOOT_SHORT.get(s["name"], s["name"])}</a></li>' for s in SERVICES + EXTRA_SERVICES)
     ind = "".join(f'<li><a href="/industries/{s["slug"]}/">{s["name"]}</a></li>' for s in INDUSTRIES)
     loc = "".join(f'<li><a href="/locations/{s["slug"]}/">{s["city"]}</a></li>' for s in LOCATIONS)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
-<div><a class="logo" href="/">{LOGO}<span>Sisco Digital</span></a>
-<address>{ADDR}<br><a href="tel:{PHONE}">{PHONE_D}</a><br><a href="mailto:hello@siscodigital.com">hello@siscodigital.com</a><br>Monday to Saturday, 9:30 am to 6:30 pm</address></div>
-<div><p class="fh">Services</p><ul>{sv}</ul></div>
-<div><p class="fh">Industries</p><ul>{ind}</ul></div>
-<div><p class="fh">Areas</p><ul>{loc}<li><a href="/locations/">All areas</a></li></ul></div>
-<div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/design-gallery/">Design gallery</a></li><li><a href="/estimate/">Website estimate</a></li><li><a href="/results/">How we measure results</a></li><li><a href="/process/">How we work</a></li><li><a href="/compare/">Compare plans</a></li><li><a href="/book-a-call/">Book a call</a></li><li><a href="/start-a-project/">Start a project</a></li><li><a href="/brochure/">Brochure</a></li><li><a href="/careers/">Careers</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">Questions</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div class="ftr-brand"><a class="logo" href="/">{LOGO}<span>Sisco Digital</span></a>
+<p class="ftr-tag">Websites, local SEO and AI search for businesses in Trichy and across Tamil Nadu.</p>
+<address>{ADDR}</address>
+<ul class="ftr-contact"><li><span>Call or WhatsApp</span><a href="tel:{PHONE}">{PHONE_D}</a></li><li><span>Email</span><a href="mailto:hello@siscodigital.com">hello@siscodigital.com</a></li><li><span>Hours</span>Monday to Saturday, 9:30 am to 6:30 pm</li></ul></div>
+<nav class="ftr-svc" aria-label="Services"><p class="fh">Services</p><ul>{sv}</ul></nav>
+<nav aria-label="Company"><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/design-gallery/">Design gallery</a></li><li><a href="/process/">How we work</a></li><li><a href="/results/">How we measure results</a></li><li><a href="/careers/">Careers</a></li><li><a href="/book-a-call/">Book a call</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+<nav aria-label="Resources"><p class="fh">Resources</p><ul><li><a href="/pricing/">Pricing</a></li><li><a href="/compare/">Compare plans</a></li><li><a href="/estimate/">Website estimate</a></li><li><a href="/free-website-audit/">Free website audit</a></li><li><a href="/start-a-project/">Start a project</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/brochure/">Brochure</a></li></ul></nav>
 </div>
-<div class="ftr-grp"><span class="ftr-grp-t">Sisco Group</span><span class="ftr-grp-l"><a href="https://www.siscojobs.com/" target="_blank" rel="noopener">Sisco Jobs <i>Recruitment and careers</i></a><a href="https://siscoholidays.com/" target="_blank" rel="noopener">Sisco Holidays <i>Travel desk</i></a><a href="/" aria-current="true">Sisco Digital <i>Websites and SEO</i></a><a href="https://thillainagar.com/" target="_blank" rel="noopener">Thillai Nagar Guide <i>Local guide</i></a></span></div>
+<div class="ftr-chips">
+<div class="ftr-row"><p class="fh">Industries we serve</p><ul class="chips">{ind}</ul></div>
+<div class="ftr-row"><p class="fh">Areas we serve</p><ul class="chips">{loc}<li class="all"><a href="/locations/">All areas</a></li></ul></div>
+</div>
+<div class="ftr-grp"><p class="fh">The Sisco family</p><div class="ftr-grp-l"><a href="https://www.siscojobs.com/" target="_blank" rel="noopener"><b>Sisco Jobs</b><i>Recruitment and careers</i></a><a href="https://siscoholidays.com/" target="_blank" rel="noopener"><b>Sisco Holidays</b><i>Holidays and travel desk</i></a><a href="/" aria-current="true"><b>Sisco Digital</b><i>Websites, SEO and AI</i></a><a href="https://thillainagar.com/" target="_blank" rel="noopener"><b>Thillai Nagar Guide</b><i>Local guide and directory</i></a></div></div>
 <div class="ftr-btm"><span>&copy; <span id="yr">2026</span> Sisco Digital, Trichy. From the team behind Sisco Jobs.</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></span></div>
 </div></footer>
 <div class="mbar"><a href="tel:{PHONE}">{I["phone"]}Call</a><a class="wa" href="{wa()}">{I["wa"]}Message us on WhatsApp</a></div>'''

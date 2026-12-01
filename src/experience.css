@@ -230,7 +230,7 @@
 @media print{.sprog,.aurora,.chip-f{display:none!important}}
 
 .sheet .sheet-h{font:600 .92rem/1 var(--body);letter-spacing:0;color:var(--mute);margin:26px 0 8px}
-.ftr .fh{font:600 .95rem/1 var(--body);letter-spacing:0;color:var(--mute);margin-bottom:16px}
+.ftr .fh{font:700 .74rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
 
 /* ---- Phase 2: process track, plan cards, timeline, live website check ---- */
 .rail.track{padding-left:28px}
