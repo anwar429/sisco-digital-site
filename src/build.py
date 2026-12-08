@@ -10,7 +10,7 @@ LOCATIONS = LOCATIONS + TOWNS
 from guides_more import GUIDES_MORE
 GUIDES = GUIDES + GUIDES_MORE  # one guide for each service that had none
 INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
-GA_ID = "G-831FBM27GG"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
+GA_ID = "G-D3GNLWS56H"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
 import experience, home as homepage
 SRC = os.path.dirname(os.path.abspath(__file__))
