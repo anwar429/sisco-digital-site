@@ -1,6 +1,24 @@
 # Extra depth for each service page: how the work runs, more questions, and related pages.
 # steps: (title, text) x4. faqs: (question, answer). ind: industry slugs. guide: guide slug or None.
 DEPTH = {
+"dm": {
+ "steps": [("Record where you stand", "Calls, messages, visits and Google positions are noted in the first week, from your own accounts."),
+           ("Fix the base", "Website, Google Business Profile and tracking are put right before any money goes into ads."),
+           ("Run the monthly plan", "Search, Maps, ads and social work to one calendar that you approve."),
+           ("Report and adjust", "One page a month shows what changed and what we will do next.")],
+ "faqs": [("How soon will I see results?", "Ads and Google Maps changes can bring enquiries within weeks. Search rankings usually take three to six months of steady work."),
+          ("How much should I spend on ads?", "Most local businesses in Trichy start between ₹10,000 and ₹30,000 a month in ad spend, paid directly to Google or Meta."),
+          ("Do I own the accounts?", "Yes. Ad accounts, the Business Profile and analytics are opened in your name and stay with you.")],
+ "ind": ["clinics-hospitals", "schools-colleges", "shops-showrooms"], "guide": "rank-on-google-maps-trichy"},
+"app": {
+ "steps": [("Scoping call", "We list who will use the app, the screens and what each one does."),
+           ("Design", "You approve a clickable design of every screen before development starts."),
+           ("Build and test", "You receive test versions on your own phone at regular intervals."),
+           ("Publish and support", "We publish on Google Play under your account and remain available for updates.")],
+ "faqs": [("Which phones will it work on?", "Android phones, which is what most customers in Tamil Nadu use. Tell us at the scoping call if you also need iPhone users covered."),
+          ("What do I pay after launch?", "Hosting for the app's data and any updates you ask for. Both are quoted in writing with the build."),
+          ("Can the app send notifications?", "Yes. Offers, reminders and order updates can be sent as notifications to everyone who installs it.")],
+ "ind": ["shops-showrooms", "schools-colleges", "restaurants-hotels"], "guide": None},
 "web": {
  "steps": [("A thirty-minute conversation", "We ask what you sell, who buys it and what a good enquiry looks like. You tell us which websites you like and which you do not."),
            ("Home page design for approval", "You see the home page on a phone and a laptop before anything else is built. Changes at this stage are quick and free."),

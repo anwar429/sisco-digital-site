@@ -47,16 +47,16 @@ def strip(s): return re.sub(r"<[^>]+>", "", s)
 def esc(s): return html.escape(s, quote=True)
 
 ORG = {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "Sisco Digital", "url": SITE + "/",
- "description": "Web design, SEO, Google Maps, ads and AI search company in Trichy, Tamil Nadu.",
+ "description": "Web design, mobile app and digital marketing company in Trichy, Tamil Nadu: websites, Android apps, SEO, Google Maps, ads and AI search.",
  "telephone": PHONE, "email": "hello@siscodigital.com", "image": SITE + "/og.png", "logo": SITE + "/favicon.svg", "priceRange": "₹₹",
  "address": {"@type": "PostalAddress", "streetAddress": "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross", "addressLocality": "Tiruchirappalli", "addressRegion": "Tamil Nadu", "postalCode": "620018", "addressCountry": "IN"},
  "areaServed": [{"@type": "City", "name": n} for n in ["Tiruchirappalli", "Madurai", "Thanjavur", "Karur", "Pudukkottai", "Dindigul", "Kumbakonam", "Namakkal", "Karaikudi"]],
  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "18:30"}],
  "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "email": "hello@siscodigital.com", "availableLanguage": ["English", "Tamil"]},
  "foundingDate": "2026",
- "founder": {"@type": "Person", "name": "Anwar Sadat", "sameAs": "https://www.linkedin.com/in/anwarsadat"},
+ "founder": {"@type": "Person", "name": "Anwar Sadat", "sameAs": "https://www.linkedin.com/in/anwarsadatsisco"},
  "parentOrganization": {"@type": "Organization", "name": "Sisco Jobs", "url": "https://www.siscojobs.com/"},
- "knowsAbout": ["Website design", "Search engine optimisation", "Local SEO", "Google Business Profile", "AI search optimisation", "Google Ads", "WhatsApp automation"]}
+ "knowsAbout": ["Website design", "Mobile app development", "Android apps", "Digital marketing", "Search engine optimisation", "Local SEO", "Google Business Profile", "AI search optimisation", "Google Ads", "WhatsApp automation"]}
 
 def faq_schema(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items]}
@@ -231,8 +231,8 @@ def phero(crumbs, h1, lede, right="", tag="", btns=None, kw=None):
 # ---------- HOME ----------
 def home():
     body = f'''<section class="slab on-dark hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero-grid">
-<div><h1><span class="eyebrow hero-fade"><i></i>Web design, SEO and AI search company in Trichy</span><span class="ln" style="--i:0"><span>Be the business</span></span><span class="ln" style="--i:1"><span>Trichy finds first.</span></span></h1>
-<p class="lede hero-fade">Sisco Digital is a web design, SEO and AI search company in Trichy. We build websites and run search marketing for clinics, schools, shops and manufacturers across central Tamil Nadu, at fixed prices you can read before you call.</p>
+<div><h1><span class="eyebrow hero-fade"><i></i>Web design, mobile apps and digital marketing company in Trichy</span><span class="ln" style="--i:0"><span>Be the business</span></span><span class="ln" style="--i:1"><span>Trichy finds first.</span></span></h1>
+<p class="lede hero-fade">Sisco Digital is a web design, mobile app and digital marketing company in Trichy. We build websites and Android apps and run SEO, ads and AI search for clinics, schools, shops and manufacturers across central Tamil Nadu, at fixed prices you can read before you call.</p>
 <div class="btns hero-fade"><a class="btn btn-tur" href="{wa()}">{I["wa"]}Message us on WhatsApp</a><a class="btn btn-line" href="/estimate/">Estimate my website</a></div>
 <ul class="facts hero-fade"><li>{I["check"]}<span>Websites from <b>₹14,999</b></span></li><li>{I["check"]}<span>SEO from <b>₹7,999</b> a month</span></li><li>{I["check"]}<span><b>No lock-in</b> contracts</span></li></ul></div>
 {homepage.search_preview(sys.modules[__name__])}</div></section>
@@ -282,8 +282,8 @@ def home():
 {faq_html(HOME_FAQ)}
 </div></section>
 {cta()}'''
-    page("/", "Web Design and SEO Company in Trichy | Sisco Digital",
-         "Sisco Digital builds websites and runs SEO, Google Maps, ads and AI search for businesses in Trichy and central Tamil Nadu. Fixed prices from ₹14,999.",
+    page("/", "Web Design, Apps & Digital Marketing, Trichy | Sisco Digital",
+         "Sisco Digital builds websites and Android apps and runs digital marketing, SEO, ads and AI search for businesses in Trichy. Fixed prices from ₹14,999.",
          body, schema=[faq_schema(HOME_FAQ)], prio="1.0")
 
 # ---------- SERVICES ----------

@@ -67,7 +67,7 @@ def build(B):
 
     # ---- Project enquiry
     form = f'''<form class="form" data-wa="Hello Sisco Digital, here is my project enquiry."><div class="two">{inp("name", "Your name", req=True)}{inp("biz", "Business name")}</div><div class="two">{inp("city", "City or town")}{inp("site", "Current website, if any", "www.")}</div>
-{sel("need", "Main requirement", ["New website", "Website redesign", "Online store", "SEO and Google Maps", "Ads", "Social media", "WhatsApp automation", "AI chat assistant", "CRM", "Custom software", "Branding"])}
+{sel("need", "Main requirement", ["New website", "Website redesign", "Online store", "SEO and Google Maps", "Ads", "Social media", "WhatsApp automation", "AI chat assistant", "CRM", "Custom software", "Mobile app", "Digital marketing", "Branding"])}
 <div class="two">{sel("when", "When do you need it?", ["As soon as possible", "Within a month", "In one to three months", "Just exploring"])}{sel("budget", "Budget you have in mind", ["Under ₹15,000", "₹15,000 to ₹30,000", "₹30,000 to ₹60,000", "₹60,000 to ₹1.5 lakh", "Above ₹1.5 lakh", "Please advise"])}</div>
 <label>Tell us about the project<textarea name="msg" data-label="Details" rows="5" placeholder="What you sell, who your customers are, and what you want more of."></textarea></label>
 <button class="btn btn-pri" type="submit">{I["wa"]}Send enquiry on WhatsApp</button>{note}</form><p class="alt-form">Not on WhatsApp? <a href="https://forms.zohopublic.com/siscojobs/form/SiscoDigitalEnquiry/formperma/T2BBSqdFwAe5igKwl7QbdaUx4BQqWco9MJTlLeOM2MM" target="_blank" rel="noopener">Use our enquiry form instead</a>. It opens on Zoho Forms, and your answers are saved there so we can reply.</p>'''

@@ -26,7 +26,7 @@ def bento(B):
         s = SV[k]
         return f'<a class="bcard {cls}" href="/services/{s["slug"]}/" data-reveal><h3>{s["name"]}</h3><p>{s["short"]}</p>{mock(m) if m else ""}<span class="from">{s["frm"]}{I["arrow"]}</span></a>'
     return ('<div class="bento">' + card("web", "b-3 wide", "site") + card("ai", "b-3 wide dark beam", "ai")
-            + card("seo", "b-2") + card("local", "b-2") + card("ads", "b-2") + card("bot", "b-4 wide", "chat")
+            + card("dm", "b-3") + card("app", "b-3") + card("seo", "b-2") + card("local", "b-2") + card("ads", "b-2") + card("bot", "b-4 wide", "chat")
             + f'<a class="bcard b-2 dark" href="/services/" data-reveal><h3>All services</h3><p>Online stores, branding, social media, CRM set-up, custom software and website care.</p><span class="from">See the full list{I["arrow"]}</span></a></div>')
 
 
