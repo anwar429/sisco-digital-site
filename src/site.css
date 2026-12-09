@@ -427,3 +427,29 @@ h1 .kw{display:block;font:600 .95rem/1.35 var(--body);letter-spacing:0;color:var
 .stp-prev p{white-space:pre-line;font-size:.94rem;margin-top:6px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.stp-bar b{transition:none}}
 .quote-top{scroll-margin-top:96px;min-width:0}
+.pick{display:grid;gap:10px}
+.pick-l{font-weight:600;font-size:.95rem;margin:0}
+.pick.bad .opt{border-color:#C2410C}
+.form [aria-invalid=true]{border-color:#C2410C;background:#FFF7ED}
+.stp-err{margin:0;color:#9A3412;font-weight:600;font-size:.92rem}
+.stp-err:empty{display:none}
+.opts.two-col{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.opts.two-col .opt{padding:12px 14px;min-height:52px;font-size:.95rem;line-height:1.25}
+.work-card{display:flex;flex-direction:column;padding:28px;border-radius:8px 28px 8px 8px;background:#fff;border:1px solid var(--line)}
+.work-card h3{margin:14px 0 8px}
+.work-card ul{margin:12px 0 0;padding-left:1.1em;color:var(--mute);font-size:.94rem;display:grid;gap:4px}
+.work-card .wc-links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.deliv{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.deliv article{background:#fff;border:1px solid var(--line);border-radius:8px 28px 8px 8px;padding:26px}
+.deliv article.pick-plan{border-color:var(--forest);box-shadow:0 22px 44px -30px rgba(12,59,46,.55)}
+.deliv h3{margin:0}.deliv .amt{font:700 1.6rem var(--disp);color:var(--forest);margin:6px 0 2px}
+.deliv .when{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+.deliv ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.deliv li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:.95rem}
+.deliv li svg{width:18px;height:18px;color:var(--leaf);margin-top:3px}
+.mbar .mbar-w{flex:0 0 auto;padding-inline:14px}
+.mbar{transition:transform .3s var(--ease),opacity .3s}
+.mbar.away{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+.nav a,.logo span{white-space:nowrap}
+@media (max-width:1180px) and (min-width:1021px){.nav a,.nav button.nl{padding:10px 9px;font-size:.94rem}.hdr-in{gap:14px}.hdr-cta .btn-sm{padding-inline:16px}}

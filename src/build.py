@@ -12,14 +12,14 @@ GUIDES = GUIDES + GUIDES_MORE  # one guide for each service that had none
 INDUSTRIES = INDUSTRIES + EXTRA_INDUSTRIES
 GA_ID = "G-D3GNLWS56H"  # paste the Google Analytics 4 measurement ID here (for example G-ABC123XYZ) to switch on analytics with a consent banner
 
-import experience, home as homepage
+import experience, home as homepage, work
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
 TODAY = "2026-12-01"
-ASSET_V = "20261209"
+ASSET_V = "202612092"
 SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
 
@@ -70,16 +70,16 @@ def header(path):
 <a class="logo" href="/" aria-label="Sisco Digital home">{LOGO}<span>Sisco Digital</span></a>
 <nav aria-label="Main"><ul class="nav">
 <li class="has-dd"><button class="nl" type="button" aria-haspopup="true">Services {I["chev"]}</button><div class="dd"><div class="dd-in">{dd}</div></div></li>
+<li><a href="/our-work/"{cur("/our-work/")}>Our work</a></li>
 <li><a href="/industries/"{cur("/industries/")}>Industries</a></li>
 <li><a href="/pricing/"{cur("/pricing/")}>Pricing</a></li>
-<li><a href="/guides/"{cur("/guides/")}>Guides</a></li>
 <li><a href="/about/"{cur("/about/")}>About</a></li>
 <li><a href="/contact/"{cur("/contact/")}>Contact</a></li>
 </ul></nav>
 <div class="hdr-cta"><a class="hdr-est" href="/estimate/">Get an estimate</a><a class="btn btn-pri btn-sm" href="{wa()}">{I["wa"]}Message us on WhatsApp</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </div></header>
-<div class="sheet"><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/estimate/">Website estimate</a><a href="/design-gallery/">Design gallery</a><a href="/free-website-audit/">Free website audit</a><a href="/book-a-call/">Book a call</a><a href="/our-work/">Our work</a>
+<div class="sheet"><a href="/our-work/">Our work</a><a href="/pricing/">Pricing</a><a href="/industries/">Industries</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/estimate/">Website estimate</a><a href="/design-gallery/">Design gallery</a><a href="/free-website-audit/">Free website audit</a><a href="/book-a-call/">Book a call</a>
 <p class="sheet-h">Services</p>{sheet_s}</div>'''
 
 def footer():
@@ -252,6 +252,7 @@ def home():
 <li data-reveal style="--i:3"><h3>They call</h3><p>One tap to call or WhatsApp. Every enquiry is counted, so you know what your money brought in.</p></li>
 </ol></div></section>
 
+<section class="sec" id="work"><div class="wrap"><div class="head" data-reveal><h2>Websites we built. Open them and check.</h2><p>We opened in 2026, so these are sites our team built and runs for our own group companies. Client work is added once it is live and the owner agrees in writing.</p></div>{work.cards(I)}<div class="btns" style="margin-top:28px" data-reveal><a class="btn btn-pri" href="/services/website-design-trichy/#quote">Get a website quote in three steps</a><a class="btn btn-line" href="/our-work/">See all our work</a></div></div></section>
 <section class="sec" id="pricing"><div class="wrap">
 <div class="head" data-reveal><h2>Prices in one chart, in plain words.</h2><p>Start with a website. Add monthly work only if you want more customers from it. Most new businesses begin with the two plans marked below.</p></div>
 {homepage.pricing_tabs(sys.modules[__name__], chart(CHART[:2]))}
@@ -295,6 +296,7 @@ def services():
     page("/services/", "Digital Marketing Services in Trichy | Sisco Digital", "Website design, SEO, Google Maps, AI search, ads, social media, AI chatbots, online stores, branding and website care in Trichy. Every price is published.", body, crumbs=[("Services", None)],
          schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": f'{SITE}/services/{s["slug"]}/'} for i, s in enumerate(SERVICES + EXTRA_SERVICES)]}], prio="0.9")
     for s in SERVICES + EXTRA_SERVICES:
+        if s["key"] == "web": continue  # built by webdesign.py
         path = f'/services/{s["slug"]}/'
         cr = [("Services", "/services/"), (s["name"], None)]
         pr = [(n, d, p, per, i == 0) for i, (n, d, p, per) in enumerate(s["prices"])]
@@ -308,7 +310,7 @@ def services():
         links = "".join(f'<a href="/industries/{k}/">{IND[k]["name"]}</a>' for k in d["ind"]) + "".join(f'<a href="/locations/{l["slug"]}/">{l["city"]}</a>' for l in LOCATIONS)
         gl = f'<p style="margin-top:22px"><a class="tlink" href="/guides/{d["guide"]}/">Read the guide: {GD[d["guide"]]["h1"]}</a></p>' if d["guide"] else '<p style="margin-top:22px"><a class="tlink" href="/guides/">Read our guides on websites, SEO and AI search</a></p>'
         body = phero(cr, s["h1"], s["lede"], mock(s["mock"]), f'<p class="pricetag"><b>{s["prices"][0][2]}</b> {s["prices"][0][3]}</p>', kw=skw) + f'''
-<section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What is included.</h2><p class="lede" style="margin-top:20px">{s["fit"]}</p></div>{points(s["inc"])}</div></section>{'<section class="sec-tight"><div class="wrap"><p class="lede" data-reveal>Already have a website that looks dated or loads slowly? <a class="tlink" href="/services/website-redesign-trichy/">See how a website redesign works</a>, with three sites you can open and check.</p></div></section>' if s["key"] == "web" else ""}
+<section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What is included.</h2><p class="lede" style="margin-top:20px">{s["fit"]}</p></div>{points(s["inc"])}</div></section>
 <section class="sec"><div class="wrap"><div class="head" data-reveal><h2>What it costs.</h2><p>Fixed prices. The number here is the number on your invoice.</p></div>{chart([(s["name"], "", pr)])}<p style="margin-top:24px" data-reveal><a class="tlink" href="/pricing/">Compare with all plans</a></p></div></section>
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>How the work runs.</h2><p class="lede" style="margin-top:20px">The same four steps for every client, so you always know what happens next.</p></div>{steps}</div></section>
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions about {s["name"][0].lower() + s["name"][1:] if s["key"] not in ("seo","ai") else s["name"]}.</h2></div>{faq_html(allfaq)}</div></section>
@@ -461,7 +463,7 @@ def company():
 <div><h3>Office</h3><p>Sisco Digital<br>D9, NBA Tower, 3rd Floor<br>Thillai Nagar 11th C Cross<br>Opposite Curis Hospital<br>Trichy, Tamil Nadu 620018</p><p style="margin-top:10px"><a class="tlink" href="{maps}" rel="noopener">Open in Google Maps</a></p></div>
 <div><h3>Hours</h3><p>Monday to Saturday, 9:30 am to 6:30 pm<br>Closed on Sunday</p></div>
 <div><h3>Landmark</h3><p>Opposite Curis Hospital, near Karuppu Samy Kovil.</p></div></div>
-<div data-reveal style="--i:1">{form}</div></div></section>'''
+<div data-reveal style="--i:1"><p class="alt-form" style="margin:0 0 14px">Need a website? <a href="/services/website-design-trichy/#quote">Get a website quote in three quick steps</a>.</p>{form}</div></div></section>'''
     page("/contact/", "Contact Sisco Digital in Thillai Nagar, Trichy, Tamil Nadu", "Call or WhatsApp Sisco Digital on +91 97868 88866, or visit D9, NBA Tower, Thillai Nagar 11th C Cross, Trichy 620018. Open Monday to Saturday.", body, crumbs=[("Contact", None)], ptype="ContactPage", prio="0.8")
 
     allq = HOME_FAQ + FAQ_MORE
@@ -556,6 +558,7 @@ if __name__ == "__main__":
     home(); services(); pricing(); industries(); locations(); company(); guides()
     import more; more.build(sys.modules[__name__])
     experience.build(sys.modules[__name__])
+    import webdesign; webdesign.build(sys.modules[__name__])
     import redesign; redesign.build(sys.modules[__name__])
     statics()
     print(len(PAGES), "indexable pages")

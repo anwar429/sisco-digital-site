@@ -85,13 +85,28 @@
     });
   });
 
-  // Short enquiry flow (form[data-steps]): one step on screen at a time, with the WhatsApp message shown before it is sent
+  // Short enquiry flow (form[data-steps]): one question per screen, checked before moving on, and the WhatsApp message shown before it is sent.
+  // The send itself is the site's form[data-wa] handler above; this only stops it while an answer is missing.
   d.querySelectorAll('form[data-steps]').forEach(function (f) {
     var st = [].slice.call(f.querySelectorAll('.stp')), i = 0, bar = f.querySelector('.stp-bar b'), lab = f.querySelector('.stp-n'), prev = f.querySelector('[data-prev]');
     var draft = function () {
       var lines = [f.getAttribute('data-wa')];
-      [].forEach.call(f.elements, function (el) { if (el.name && el.value) lines.push(el.getAttribute('data-label') + ': ' + el.value); });
+      [].forEach.call(f.elements, function (el) { if (el.name && el.value.trim()) lines.push(el.getAttribute('data-label') + ': ' + el.value.trim()); });
       if (prev) prev.textContent = lines.join('\n');
+    };
+    // Returns true when every answer on step n is given; otherwise shows one plain message and moves focus to the first gap.
+    var check = function (n) {
+      var s = st[n], msg = '', first = null;
+      // Document order, so the message always points at the first gap on screen
+      s.querySelectorAll('[data-pick],input:not([type=hidden]),select,textarea').forEach(function (el) {
+        var bad, g = el.hasAttribute('data-pick');
+        if (g) { bad = !f.elements[el.getAttribute('data-pick')].value; el.classList.toggle('bad', bad); }
+        else { bad = (el.required && !el.value.trim()) || !el.checkValidity(); if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+        if (bad && !first) { first = g ? el.querySelector('.opt') : el; msg = el.getAttribute('data-err') || el.validationMessage || 'Please fill this in.'; }
+      });
+      var box = s.querySelector('.stp-err'); if (box) box.textContent = first ? msg : '';
+      if (first) { first.focus({ preventScroll: true }); track('enquiry_step_error', { page: location.pathname, step: n + 1 }); }
+      return !first;
     };
     var show = function (n, focus) {
       i = Math.max(0, Math.min(st.length - 1, n));
@@ -99,20 +114,39 @@
       if (bar) bar.style.width = ((i + 1) / st.length * 100) + '%';
       if (lab) lab.textContent = 'Step ' + (i + 1) + ' of ' + st.length;
       draft();
-      if (focus) { var t = st[i].querySelector('input,select,button'); if (t) t.focus({ preventScroll: true }); }
+      if (focus) { var t = st[i].querySelector('[aria-pressed=true],input:not([type=hidden]),select,.opt,button'); if (t) t.focus({ preventScroll: true }); track('enquiry_step', { page: location.pathname, step: i + 1 }); }
     };
     f.addEventListener('click', function (e) {
       var t = e.target.closest('[data-opt],[data-next],[data-back]'); if (!t) return;
       if (t.hasAttribute('data-opt')) {
-        f.elements.need.value = t.getAttribute('data-opt');
-        f.querySelectorAll('[data-opt]').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
-        show(1, true);
-      } else show(i + (t.hasAttribute('data-next') ? 1 : -1), true);
+        var g = t.closest('[data-pick]');
+        f.elements[g.getAttribute('data-pick')].value = t.getAttribute('data-opt');
+        g.querySelectorAll('[data-opt]').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+        g.classList.remove('bad'); var box = st[i].querySelector('.stp-err'); if (box) box.textContent = '';
+        draft();
+        if (st[i].hasAttribute('data-auto')) show(i + 1, true);
+      } else if (t.hasAttribute('data-back')) show(i - 1, true);
+      else if (check(i)) show(i + 1, true);
     });
-    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && i < st.length - 1 && e.target.tagName === 'INPUT') { e.preventDefault(); show(i + 1, true); } });
-    f.addEventListener('input', draft);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && i < st.length - 1 && e.target.tagName === 'INPUT') { e.preventDefault(); if (check(i)) show(i + 1, true); } });
+    f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') && e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); var box = st[i].querySelector('.stp-err'); if (box) box.textContent = ''; } draft(); });
+    // Capture phase: runs before the WhatsApp handler, and stops it if any step still has a gap.
+    f.addEventListener('submit', function (e) {
+      for (var n = 0; n < st.length; n++) if (!(show(n), check(n))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      show(st.length - 1);
+    }, true);
     show(0);
   });
+
+  // Mobile bar: on a page with a short enquiry, its main button jumps to the enquiry, and the bar steps aside while the enquiry is on screen
+  var mbar = d.querySelector('.mbar'), q = d.querySelector('.quote-top[id]');
+  if (mbar && q) {
+    var go = mbar.querySelector('a.wa');
+    if (go) { go.href = '#' + q.id; go.classList.add('mbar-q'); go.lastChild.textContent = 'Get a quote'; go.addEventListener('click', function () { track('mobile_quote_click', { page: location.pathname }); }); }
+    var w = d.createElement('a'); w.className = 'mbar-w'; w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Sisco Digital, I would like to know more about your services.'); w.setAttribute('aria-label', 'WhatsApp'); w.innerHTML = (go && go.querySelector('svg') ? go.querySelector('svg').outerHTML : '') + 'WhatsApp';
+    mbar.insertBefore(w, go);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { mbar.classList.toggle('away', es[0].isIntersecting); }, { rootMargin: '0px 0px -40% 0px' }).observe(q);
+  }
 
   // Price estimator
   var est = d.querySelector('[data-est]');
