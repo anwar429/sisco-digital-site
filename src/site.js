@@ -85,6 +85,35 @@
     });
   });
 
+  // Short enquiry flow (form[data-steps]): one step on screen at a time, with the WhatsApp message shown before it is sent
+  d.querySelectorAll('form[data-steps]').forEach(function (f) {
+    var st = [].slice.call(f.querySelectorAll('.stp')), i = 0, bar = f.querySelector('.stp-bar b'), lab = f.querySelector('.stp-n'), prev = f.querySelector('[data-prev]');
+    var draft = function () {
+      var lines = [f.getAttribute('data-wa')];
+      [].forEach.call(f.elements, function (el) { if (el.name && el.value) lines.push(el.getAttribute('data-label') + ': ' + el.value); });
+      if (prev) prev.textContent = lines.join('\n');
+    };
+    var show = function (n, focus) {
+      i = Math.max(0, Math.min(st.length - 1, n));
+      st.forEach(function (x, k) { x.hidden = k !== i; });
+      if (bar) bar.style.width = ((i + 1) / st.length * 100) + '%';
+      if (lab) lab.textContent = 'Step ' + (i + 1) + ' of ' + st.length;
+      draft();
+      if (focus) { var t = st[i].querySelector('input,select,button'); if (t) t.focus({ preventScroll: true }); }
+    };
+    f.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-opt],[data-next],[data-back]'); if (!t) return;
+      if (t.hasAttribute('data-opt')) {
+        f.elements.need.value = t.getAttribute('data-opt');
+        f.querySelectorAll('[data-opt]').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+        show(1, true);
+      } else show(i + (t.hasAttribute('data-next') ? 1 : -1), true);
+    });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && i < st.length - 1 && e.target.tagName === 'INPUT') { e.preventDefault(); show(i + 1, true); } });
+    f.addEventListener('input', draft);
+    show(0);
+  });
+
   // Price estimator
   var est = d.querySelector('[data-est]');
   if (est) {
