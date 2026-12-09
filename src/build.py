@@ -296,7 +296,7 @@ def services():
     page("/services/", "Digital Marketing Services in Trichy | Sisco Digital", "Website design, SEO, Google Maps, AI search, ads, social media, AI chatbots, online stores, branding and website care in Trichy. Every price is published.", body, crumbs=[("Services", None)],
          schema=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": f'{SITE}/services/{s["slug"]}/'} for i, s in enumerate(SERVICES + EXTRA_SERVICES)]}], prio="0.9")
     for s in SERVICES + EXTRA_SERVICES:
-        if s["key"] == "web": continue  # built by webdesign.py
+        if s["key"] in ("web", "wa"): continue  # built by webdesign.py and whatsapp_page.py
         path = f'/services/{s["slug"]}/'
         cr = [("Services", "/services/"), (s["name"], None)]
         pr = [(n, d, p, per, i == 0) for i, (n, d, p, per) in enumerate(s["prices"])]
@@ -559,6 +559,7 @@ if __name__ == "__main__":
     import more; more.build(sys.modules[__name__])
     experience.build(sys.modules[__name__])
     import webdesign; webdesign.build(sys.modules[__name__])
+    import whatsapp_page; whatsapp_page.build(sys.modules[__name__])
     import redesign; redesign.build(sys.modules[__name__])
     statics()
     print(len(PAGES), "indexable pages")
