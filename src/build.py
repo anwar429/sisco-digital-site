@@ -19,7 +19,7 @@ SITE = "https://siscodigital.com"
 PHONE, PHONE_D, WA = "+919786888866", "+91 97868 88866", "919786888866"
 ADDR = "D9, NBA Tower, 3rd Floor, Thillai Nagar 11th C Cross, opposite Curis Hospital, Trichy 620018"
 TODAY = "2026-12-01"
-ASSET_V = "20261203"
+ASSET_V = "20261209"
 SV = {s["key"]: s for s in SERVICES + EXTRA_SERVICES}
 PAGES = []  # (path, lastmod, priority)
 
@@ -308,7 +308,7 @@ def services():
         links = "".join(f'<a href="/industries/{k}/">{IND[k]["name"]}</a>' for k in d["ind"]) + "".join(f'<a href="/locations/{l["slug"]}/">{l["city"]}</a>' for l in LOCATIONS)
         gl = f'<p style="margin-top:22px"><a class="tlink" href="/guides/{d["guide"]}/">Read the guide: {GD[d["guide"]]["h1"]}</a></p>' if d["guide"] else '<p style="margin-top:22px"><a class="tlink" href="/guides/">Read our guides on websites, SEO and AI search</a></p>'
         body = phero(cr, s["h1"], s["lede"], mock(s["mock"]), f'<p class="pricetag"><b>{s["prices"][0][2]}</b> {s["prices"][0][3]}</p>', kw=skw) + f'''
-<section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What is included.</h2><p class="lede" style="margin-top:20px">{s["fit"]}</p></div>{points(s["inc"])}</div></section>
+<section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>What is included.</h2><p class="lede" style="margin-top:20px">{s["fit"]}</p></div>{points(s["inc"])}</div></section>{'<section class="sec-tight"><div class="wrap"><p class="lede" data-reveal>Already have a website that looks dated or loads slowly? <a class="tlink" href="/services/website-redesign-trichy/">See how a website redesign works</a>, with three sites you can open and check.</p></div></section>' if s["key"] == "web" else ""}
 <section class="sec"><div class="wrap"><div class="head" data-reveal><h2>What it costs.</h2><p>Fixed prices. The number here is the number on your invoice.</p></div>{chart([(s["name"], "", pr)])}<p style="margin-top:24px" data-reveal><a class="tlink" href="/pricing/">Compare with all plans</a></p></div></section>
 <section class="sec mist"><div class="wrap split"><div class="sticky" data-reveal><h2>How the work runs.</h2><p class="lede" style="margin-top:20px">The same four steps for every client, so you always know what happens next.</p></div>{steps}</div></section>
 <section class="sec"><div class="wrap split"><div class="sticky" data-reveal><h2>Questions about {s["name"][0].lower() + s["name"][1:] if s["key"] not in ("seo","ai") else s["name"]}.</h2></div>{faq_html(allfaq)}</div></section>
@@ -556,6 +556,7 @@ if __name__ == "__main__":
     home(); services(); pricing(); industries(); locations(); company(); guides()
     import more; more.build(sys.modules[__name__])
     experience.build(sys.modules[__name__])
+    import redesign; redesign.build(sys.modules[__name__])
     statics()
     print(len(PAGES), "indexable pages")
     import check_meta
